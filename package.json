@@ -11,7 +11,8 @@
     "test": "node --import tsx --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "devdox": "tsx src/cli/index.ts",
-    "eval": "tsx eval/run.ts"
+    "eval": "tsx eval/run.ts",
+    "build:site": "esbuild src/proof/claims.ts --bundle --format=iife --global-name=DevDox --minify --outfile=public/claims.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.90.0",
@@ -34,6 +35,7 @@
     "@types/node": "^25.9.5",
     "@types/picomatch": "^4.0.3",
     "@vercel/node": "^5.8.0",
+    "esbuild": "^0.27.7",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3"
   },
