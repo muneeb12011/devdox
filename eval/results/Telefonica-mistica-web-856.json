@@ -1,0 +1,30 @@
+{
+  "url": "https://github.com/Telefonica/mistica-web/pull/856",
+  "title": "feat(utilities): Remove lodash dependency and replace it with custom functions",
+  "files": 5387,
+  "fetchMs": 115873,
+  "analyzeMs": 7250,
+  "claims": [
+    {
+      "ok": true,
+      "section": "problem",
+      "text": "the build was complaining about `lodash` (which is a cjs library).",
+      "reason": "Quote found."
+    },
+    {
+      "ok": true,
+      "section": "decision",
+      "text": "Remove lodash dependency and replace it with custom functions",
+      "reason": "Quote found."
+    }
+  ],
+  "rules": [
+    {
+      "verdict": "ratchet",
+      "rule": "no import of `lodash` in `src/**`",
+      "before": 6,
+      "after": 2,
+      "reason": "Broken 6 times before this PR, 2 times after it. The rest are known and may only shrink."
+    }
+  ]
+}

@@ -11,9 +11,9 @@
 ╚═════╝ ╚══════╝  ╚═══╝  ╚═════╝  ╚═════╝ ╚═╝  ╚═╝
 ```
 
-**Architecture Decision Records, on autopilot.**
+**Architecture decisions, proven against your code and enforced on every pull request.**
 
-Every pull request. Zero effort. Zero meetings.
+AI drafts. Code decides.
 
 <br/>
 
@@ -28,101 +28,133 @@ Every pull request. Zero effort. Zero meetings.
 
 ---
 
-## What is DevDox?
+## The problem
 
-DevDox is a GitHub App that silently watches every pull request and generates a full **Architecture Decision Record (ADR)** — automatically.
+Any AI agent can write an architecture decision record. Nobody checks whether it is true, and nobody reads it again.
 
-No templates. No tickets. No standups. No excuses.
+DevDox had this problem itself. Its first version was given a pull request titled "Update README.md" and [wrote about](docs/decisions/2026-08-23-update-readme-md-pr60.md) "community feedback", "reduced support tickets" and three rejected alternatives. The pull request mentioned none of them.
 
-When a PR lands, DevDox reads the commits, diffs, and any linked Jira tickets, then uses an LLM to extract the *why* behind the change. The ADR appears in the PR thread and is committed to `docs/decisions/` in your repo — permanently archived.
+So DevDox now treats the AI as a source of drafts, and nothing more.
+
+## How it works
 
 ```
-PR opened
+Pull request
    ↓
-DevDox reads commits + diffs + linked Jira ticket IDs
+AI drafts      sentences, each with a quote      rules, each as data
+   ↓                       ↓                              ↓
+Code checks    is the quote really there?        does the rule FAIL on the code before this PR
+               is every name and number real?     and PASS on the code after it?
+   ↓                       ↓                              ↓
+Merge          what survived is saved in docs/decisions/
    ↓
-Jira API fetches ticket context (summary, status, comments)
-   ↓
-LLM extracts the architectural intent
-   ↓
-ADR posted as PR comment  →  saved to docs/decisions/
+Every later pull request is held to it, without AI
 ```
 
+**1. No quote, no claim.** Every sentence must quote the title, description, commits or tickets, word for word. A name or number that appears nowhere in the pull request gets the sentence deleted. If nobody wrote down a reason, the record says "Not stated in this PR".
+
+**2. Red before, green after.** A rule such as "no import of `moment` in `src/**`" only counts if the pull request demonstrates it. DevDox runs it on the whole repository at both versions:
+
+| Result | Before the PR | After the PR | What happens |
+|---|---|---|---|
+| **Proven** | broken | clean | enforced |
+| **Ratchet** | broken | broken less, nothing new | enforced, and what is left may only shrink |
+| **Rejected** | anything else | | deleted, and the AI gets one more try with the reason |
+
+**3. Old decisions review new code.** When a later pull request breaks a rule, DevDox names the line, the decision and where it was made. To change your mind, write `Supersedes: D-42` in the description. The old record is then retired when the pull request merges.
+
+**4. It sees what nobody wrote down.** DevDox counts imports, calls and layers on both sides of a pull request. A library that was fully removed becomes a rule even if the AI is offline.
+
+## Results on real pull requests
+
+I ran DevDox on seven merged pull requests: six library migrations from open source projects, picked by searching GitHub for them, and one of its own.
+
+| Pull request | Files in repo | What DevDox proved (violations before → after) |
+|---|---|---|
+| [jaeger-ui #1738](https://github.com/jaegertracing/jaeger-ui/pull/1738) | 786 | **Proven:** no import of `moment` (8 → 0) |
+| [Solana explorer #1021](https://github.com/solana-foundation/explorer/pull/1021) | 1,361 | **Proven:** no import of `moment` (2 → 0) or `react-moment` (3 → 0) |
+| [OpenFGA js-sdk #366](https://github.com/openfga/js-sdk/pull/366) | 101 | **Proven:** no import of `axios` (6 → 0) |
+| [care_fe #9116](https://github.com/ohcnetwork/care_fe/pull/9116) | 695 | **Proven:** no import of `lodash` (3 → 0) or `lodash-es` (12 → 0) |
+| [Backstage #6159](https://github.com/backstage/backstage/pull/6159) | 4,801 | **Ratchet:** `moment` in plugins (6 → 2) and `dayjs` (12 → 3) |
+| [mistica-web #856](https://github.com/Telefonica/mistica-web/pull/856) | 5,387 | **Ratchet:** `lodash` (6 → 2). It was removed from the library, but two story files still import it. |
+| [DevDox #60](https://github.com/muneeb12011/devdox/pull/60) | 31 | **Nothing**, which is correct. The old version invented a full page for this one. |
+
+In the same run, the AI also suggested four rules that were rejected, such as bans that covered only `src/`, where those projects have no code.
+
+`devdox history` then replayed the jaeger-ui rule over 1,888 commits in 32 seconds on a laptop. Nobody has brought `moment` back.
+
+Run it yourself with `npm run eval`. Full output, including everything that was dropped, is in [eval/results](eval/results).
+
+## What a prompt can't do
+
+- **The check uses no AI.** The same code always gets the same answer, and it costs nothing to run.
+- **A pull request can't remove the rule it breaks.** Rules are read from the branch you merge into.
+- **Rules can't run code.** They are plain data with six fixed kinds and no regular expressions, because the text they are drafted from can come from strangers.
+- **Your source code is not sent to the AI.** It gets words and counts, such as "imports of moment: 8 before, 0 after".
+- **Private quotes stay private.** Quotes from Jira, Linear and Slack are checked, but not printed.
+
+## Compared with similar tools
+
+| | Writes the record | Checks code against it | Tests that the rule is real |
+|---|---|---|---|
+| A prompt to an AI agent | yes | if asked, and answers vary | no |
+| [cADR](https://github.com/yotpoltd/cadr), [git-adr](https://github.com/kaldiflow/git-adr) | yes | not described | not described |
+| [Archgate](https://pypi.org/project/archgate/), [adrkit](https://github.com/mbeacom/adrkit/wiki) | with your agent or by hand | yes | not described |
+| **DevDox** | yes | yes | yes, on the code before and after |
+
+This is based on what each project said about itself in December 2026. The closest research I found is [PatchGuru](https://arxiv.org/abs/2602.05270), which infers behavior specifications from pull requests and validates them by running code.
+
+## Limits
+
+- A real quote does not make a conclusion right. The checks stop invented facts, not every wrong reading, so records are still worth a glance. In the care_fe run, "I was unable to check this code on the frontend" was filed as the problem being solved. The quote is real, but the heading is wrong.
+- Rules read the syntax of JavaScript and TypeScript, and imports in Python. For other languages there are only exact text rules.
+- Imports through path aliases such as `@/db` are not followed by layer rules.
+- Very large repositories can take longer to download than the 60 seconds a Vercel function gets. The command line has no such limit.
+- A pull request that adds something new without replacing anything proves no rule. DevDox records its decision but enforces nothing.
+
 ---
 
-## See It In Action
+## Use it on GitHub
 
-When you open a PR, DevDox posts this automatically:
+1. **[Install the GitHub App](https://github.com/apps/devdox-ai/installations/new)** and pick your repositories
+2. Open a pull request
+3. To block merges, make the `devdox/decisions` status required in your branch protection
 
-```markdown
-## 🏛 DevDox — Architecture Decision Record
+| In a comment | |
+|---|---|
+| `@devdox check` | Check this pull request again |
+| `@devdox regenerate` | Draft and verify its record again |
+| `@devdox decisions` | List every enforced rule |
 
-### 📋 Summary
-Fixed formatting issues in README.md to improve readability.
+| In the description | |
+|---|---|
+| `Supersedes: D-42` | Replace an earlier decision. Must be a line of its own. |
+| `[force-adr]` | Draft a record even for a small change |
+| `[skip-docs]` or `[no-adr]` | No record. Past decisions are still checked. |
 
-### 🧠 Key Decisions
-- ✅ Use manual formatting instead of relying on auto-formatting tools
-- ✅ Keep README structure consistent across sections
+## Use it from the command line
 
-### 🚨 Risks
-- ⚠️ Potential for inconsistent formatting if not consistently applied
+`check`, `prove` and `history` need no network and no keys, so they also work in CI or as a guardrail for a coding agent.
 
-### 📄 Full ADR
+```bash
+git clone https://github.com/muneeb12011/devdox.git && cd devdox
+npm install && npm run build && npm link
 
-**Problem:** Auto-formatting tools were causing layout inconsistencies.
-
-**Decision:** Switch to manual formatting for README.md to ensure
-consistency and readability across all documentation sections.
-
-**Consequences:** Better readability. Requires contributors to follow
-the formatting guide manually.
-
----
-*Powered by DevDox · [Install on your repos](https://github.com/apps/devdox-ai)*
+cd your-project
+devdox prove HEAD~1 HEAD '{"kind":"forbid_import","module":"moment","scope":["src/**"]}'
+devdox record HEAD~1 HEAD --save     # needs GROQ_API_KEY, or --draft file.json from any AI
+devdox check --base main             # exit code 1 if a decision is broken
+devdox history                       # which commit broke which rule
 ```
 
----
-
-## Install in 60 Seconds
-
-1. **[Click here to install DevDox →](https://github.com/apps/devdox-ai/installations/new)**
-2. Select the repositories you want DevDox to watch
-3. Open any pull request — your first ADR appears in ~15 seconds
-
-No config files. No YAML. Nothing to configure.
-
----
-
-## How It Works
-
-| Step | What happens |
-|------|-------------|
-| **1** | PR is opened in your repo |
-| **2** | GitHub fires a webhook to DevDox on Vercel instantly |
-| **3** | DevDox posts a "thinking..." placeholder comment |
-| **4** | Commits, diffs, and linked ticket IDs are fetched in parallel |
-| **5** | Jira API fetches ticket details if `JIRA-123` refs are found |
-| **6** | Groq LLM (Llama 3.1) extracts the architectural reasoning |
-| **7** | Structured ADR replaces the placeholder comment |
-| **8** | ADR is committed to `docs/decisions/YYYY-MM-DD-title-prN.md` |
-| **9** | Result is cached in Redis — sub-100ms on repeat requests |
-
----
-
-## Features
-
-- **Zero-config ADR generation** — install the app, open a PR, done
-- **Auto-saved to your repo** — `docs/decisions/YYYY-MM-DD-pr-title-prN.md`
-- **Jira integration** — fetches ticket summary, status, and comments when `JIRA-123` refs found in PR
-- **Slack integration** — searches workspace for threads mentioning the PR or ticket (requires user token)
-- **Parallel API fetching** — commits, diffs, files, and Jira fetched concurrently
-- **Redis caching** — sub-100ms on repeated analysis of the same PR
-- **Smart PR filtering** — skips WIP, draft, typo, chore PRs automatically
-- **Force override** — add `[force-adr]` to any PR description to always generate an ADR
-- **Opt-out support** — add `[skip-docs]` or `[no-adr]` to skip analysis
-- **Idempotency** — duplicate webhooks are safely ignored
-- **Fully serverless** — deployed on Vercel, no server to maintain
-- **100% PR coverage** — every meaningful PR, every time
+| Rule | Meaning |
+|---|---|
+| `forbid_import` | This module must not be imported here |
+| `forbid_layer` | These files must not import those files |
+| `forbid_call` | This function must not be called here |
+| `require_call` | Every file here must call this function |
+| `forbid_dependency` | This package must not be in `package.json` or `requirements.txt` |
+| `forbid_text` | This exact text must not appear, in any language |
 
 ---
 
@@ -134,7 +166,7 @@ DevDox automatically detects Jira ticket references in your PR title or descript
 - Current status and priority
 - Latest comments (up to 5)
 
-This context is fed directly into the LLM so the ADR reflects the actual business reasoning behind the change — not just what the code does.
+DevDox quotes these to back up its claims, but never prints a private quote in the pull request.
 
 **Setup:** Add these to your environment variables:
 
@@ -144,34 +176,13 @@ JIRA_EMAIL=you@company.com
 JIRA_API_TOKEN=your_atlassian_api_token
 ```
 
-If these aren't set, DevDox gracefully skips Jira and generates the ADR from commits and diffs alone.
+If these aren't set, DevDox skips Jira.
 
 ---
 
-## Tech Stack
+## Local development
 
-| Layer | Technology | Why |
-|-------|-----------|-----|
-| Hosting | [Vercel](https://vercel.com) Serverless | Zero infra, auto-scaling, 60s function timeout |
-| GitHub App | [@octokit/webhooks](https://github.com/octokit/webhooks.js) | Native webhook handling with full type safety |
-| LLM inference | [Groq](https://groq.com) (Llama 3.1) | Fast, cheap, high-quality structured output |
-| Caching | [Upstash Redis](https://upstash.com) | Serverless Redis with HTTP API — no infra |
-| Jira | [Atlassian REST API v3](https://developer.atlassian.com/cloud/jira/platform/rest/v3/) | Ticket context for richer ADRs |
-| Slack | [Slack Web API](https://api.slack.com/web) | Thread search for discussion context |
-| Auth | GitHub App installation tokens | Per-installation scoping, no PAT sharing |
-| Schema validation | [Zod](https://zod.dev) | Runtime type safety on LLM output |
-| Runtime | TypeScript + tsx | Fast iteration, full type safety |
-
----
-
-## Local Development
-
-### Prerequisites
-
-- Node.js 18+
-- npm
-- [Upstash](https://upstash.com) account (free tier works)
-- [Groq](https://console.groq.com) API key (free)
+You need Node.js 20 or newer, a [Groq](https://console.groq.com) API key and an [Upstash](https://upstash.com) Redis database. Both have free tiers.
 
 ### 1. Clone and install
 
@@ -179,6 +190,7 @@ If these aren't set, DevDox gracefully skips Jira and generates the ADR from com
 git clone https://github.com/muneeb12011/devdox.git
 cd devdox
 npm install
+npm test
 ```
 
 ### 2. Create a GitHub App
@@ -190,6 +202,7 @@ npm install
    - **Contents**: Read & Write
    - **Pull requests**: Read & Write
    - **Issues**: Write
+   - **Commit statuses**: Read & Write
    - **Metadata**: Read (auto-selected)
 5. Subscribe to events: `Pull request`, `Issue comment`
 6. Click **Create GitHub App**
@@ -201,46 +214,17 @@ npm install
 cp .env.example .env
 ```
 
-Edit `.env`:
-
-```dotenv
-# GitHub App
-APP_ID=your_app_id
-WEBHOOK_SECRET=your_webhook_secret
-PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----\nMIIEo...\n-----END RSA PRIVATE KEY-----\n"
-GITHUB_TOKEN=ghp_your_token
-
-# LLM
-GROQ_API_KEY=gsk_your_groq_key
-
-# Redis (Upstash)
-REDIS_URL=https://your-db.upstash.io
-REDIS_TOKEN=your_upstash_token
-
-# Jira (optional — skip if not using)
-JIRA_BASE_URL=https://yourcompany.atlassian.net
-JIRA_EMAIL=you@company.com
-JIRA_API_TOKEN=your_atlassian_api_token
-
-# Slack (optional — skip if not using)
-SLACK_BOT_TOKEN=xoxb-your-token
-
-# Local dev
-WEBHOOK_PROXY_URL=https://smee.io/your-channel
-DISABLE_WEBHOOK_PROXY=false
-```
-
-> **PRIVATE_KEY format:** Single line with literal `\n` between lines, wrapped in double quotes.
+Fill in `.env`. The comments in the file explain each value.
 
 ### 4. Run locally
 
 Open two terminals:
 
 ```bash
-# Terminal 1 — start the bot
+# Terminal 1: start the bot
 npm run dev
 
-# Terminal 2 — forward GitHub webhooks to localhost
+# Terminal 2: forward GitHub webhooks to localhost
 npx smee-client -u https://smee.io/your-channel -t http://localhost:3000/api/github/webhooks
 ```
 
@@ -263,89 +247,35 @@ https://your-app.vercel.app/api/github/webhooks
 
 ---
 
-## Project Structure
+## Project structure
 
 ```
-api/
-└── github/
-    └── webhooks.ts        # Vercel serverless webhook entry point
 src/
-├── bot/
-│   ├── index.ts           # Express server (local dev only)
-│   ├── handler.ts         # PR opened event — orchestrates the full flow
-│   ├── formatter.ts       # Formats LLM output into the ADR comment
-│   └── commands.ts        # Issue comment commands handler
-├── services/
-│   └── analyzePR.ts       # Pipeline: cache → fetch → Jira → Slack → LLM → validate
-├── lib/
-│   ├── github.ts          # Octokit API calls (parallel commit + diff + file fetch)
-│   ├── llm.ts             # Groq inference (Llama 3.1)
-│   ├── cache.ts           # Upstash Redis read/write helpers
-│   ├── jira.ts            # Jira REST API v3 integration
-│   ├── slack.ts           # Slack Web API search integration
-│   └── parser.ts          # Ticket ID extraction (JIRA-123, LIN-456, etc.)
-├── schemas/
-│   └── analysis.schema.ts # Zod schema — validates and types LLM output
-└── api/
-    └── analyze.ts         # REST endpoint for manual re-analysis
+├── proof/              # The engine. No network, no AI.
+│   ├── claims.ts       # Is this sentence backed by a real quote?
+│   ├── prove.ts        # Does this rule fail before and pass after?
+│   ├── rules.ts        # Runs one rule on one snapshot of a repository
+│   ├── facts.ts        # Imports and calls, read from the syntax tree
+│   ├── mine.ts         # Measures what a change moved away from
+│   ├── check.ts        # Holds a change to past decisions
+│   ├── record.ts       # Reads and writes docs/decisions/*.md
+│   ├── analyze.ts      # Draft, verify, retry once
+│   └── tree.ts         # Snapshots from git, disk or a GitHub archive
+├── bot/                # GitHub App: events, commands, comments
+├── cli/                # The devdox command
+├── lib/                # GitHub, Groq, Jira, Linear, Slack, Redis
+└── services/           # Connects a pull request to the engine
+api/github/webhooks.ts  # Vercel entry point
+eval/                   # Benchmark on real pull requests
+test/                   # npm test
 ```
-
----
-
-## PR Flags
-
-| Flag | Effect |
-|------|--------|
-| `[force-adr]` | Always generate ADR, even for minor PRs |
-| `[skip-docs]` | Skip ADR generation for this PR |
-| `[no-adr]` | Same as skip-docs |
-
----
 
 ## Troubleshooting
 
-**Bot not commenting**
-- Check Vercel logs → your project → **Logs** tab
-- Make sure webhook URL in GitHub App settings points to `https://your-app.vercel.app/api/github/webhooks`
-- Add `[force-adr]` to PR description to bypass the minor PR filter
-
-**`Resource not accessible by integration` (403)**
-- Go to [github.com/settings/apps](https://github.com/settings/apps) → **Permissions & events**
-- Set **Contents** to **Read & Write** → save
-- Go to [github.com/settings/installations](https://github.com/settings/installations) → **Configure** → accept updated permissions
-
-**`WRONGPASS` Redis error**
-- Add `{ override: true }` to `dotenv.config()` in `src/bot/index.ts`
-
-**`Bad credentials` GitHub 401**
-- Regenerate token at [github.com/settings/tokens](https://github.com/settings/tokens)
-
-**Jira not fetching**
-- Verify `JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN` are set in Vercel environment variables
-- Make sure PR title/description contains a valid ticket ID like `PROJ-123`
-
-**Slack search failing (`not_allowed_token_type`)**
-- The `search:read` scope requires a **user token** (`xoxp-`), not a bot token (`xoxb-`)
-- Go to your Slack app → OAuth & Permissions → User Token Scopes → add `search:read` → reinstall
-
----
-
-## Roadmap
-
-- [x] Core ADR generation on PR open
-- [x] Auto-save ADR to `docs/decisions/`
-- [x] Redis caching with idempotency
-- [x] GitHub App installation token auth
-- [x] Parallel commit + diff + file fetching
-- [x] Jira API integration (real ticket context)
-- [x] Slack search integration
-- [x] Deployed on Vercel (fully serverless)
-- [x] Smart PR filtering + force-adr override
-- [ ] Re-analyze on PR update (`pull_request.synchronize`)
-- [ ] Linear API integration
-- [ ] Custom ADR templates per repo (`.devdox.yml`)
-- [ ] Dashboard to browse all ADRs
-- [ ] Payments via Lemon Squeezy
+- **No status on the pull request:** give the app the **Commit statuses: Read & Write** permission, then accept it in [your installations](https://github.com/settings/installations).
+- **No comment:** check the function logs in Vercel, and that the webhook URL ends in `/api/github/webhooks`.
+- **The record is not saved after a merge:** the app needs **Contents: Read & Write**, and must be allowed to push to the branch.
+- **Slack search fails with `not_allowed_token_type`:** `search:read` needs a user token (`xoxp-`), not a bot token.
 
 ---
 

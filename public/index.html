@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>DevDox — ADRs on Autopilot</title>
-<meta name="description" content="DevDox watches every pull request and automatically generates a full Architecture Decision Record. No templates. No meetings. No excuses."/>
-<meta property="og:title" content="DevDox — ADRs on Autopilot"/>
-<meta property="og:description" content="Auto-generate Architecture Decision Records on every PR. Install in 60 seconds."/>
+<title>DevDox: architecture decisions, proven and enforced</title>
+<meta name="description" content="AI drafts the decision record. DevDox proves it against your code, then holds every later pull request to it."/>
+<meta property="og:title" content="DevDox: architecture decisions, proven and enforced"/>
+<meta property="og:description" content="AI drafts the decision record. DevDox proves it against your code, then holds every later pull request to it."/>
 <meta property="og:url" content="https://devdox-nu.vercel.app"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -92,8 +92,8 @@ h1 .ghost { -webkit-text-stroke:1.5px var(--ink); color:transparent; }
 /* TERMINAL */
 .hero-visual { position:relative; animation:fadeLeft 0.9s 0.4s cubic-bezier(0.16,1,0.3,1) both; }
 .floating-tag { position:absolute; background:var(--warm-white); border:1px solid var(--border-muted); border-radius:4px; padding:10px 16px; font-family:var(--font-mono); font-size:0.72rem; color:var(--sage); white-space:nowrap; box-shadow:0 4px 20px rgba(0,0,0,0.08); z-index:2; }
-.ft-1 { top:-20px; right:-20px; animation:floatY 4s ease-in-out infinite; }
-.ft-2 { bottom:60px; left:-30px; animation:floatY 5s ease-in-out infinite 1s; color:var(--rust); }
+.ft-1 { top:-30px; right:-20px; animation:floatY 4s ease-in-out infinite; }
+.ft-2 { bottom:70px; left:-30px; animation:floatY 5s ease-in-out infinite 1s; color:var(--rust); }
 @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
 .terminal { background:var(--ink); border-radius:8px; overflow:hidden; box-shadow:0 40px 100px rgba(10,10,15,0.25),0 0 0 1px rgba(255,255,255,0.05); }
 .term-bar { padding:14px 18px; display:flex; align-items:center; gap:8px; border-bottom:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.03); }
@@ -182,7 +182,7 @@ h1 .ghost { -webkit-text-stroke:1.5px var(--ink); color:transparent; }
 .plan { background:var(--warm-white); border:1px solid var(--border-muted); border-radius:4px; padding:44px 36px; position:relative; transition:all 0.35s cubic-bezier(0.16,1,0.3,1); overflow:hidden; }
 .plan:hover { transform:translateY(-6px); box-shadow:0 24px 70px rgba(10,10,15,0.1); }
 .plan.featured { background:var(--ink); color:var(--paper); border-color:transparent; }
-.plan.featured::before { content:'POPULAR'; position:absolute; top:0; right:36px; background:var(--rust); color:#fff; font-family:var(--font-mono); font-size:0.62rem; font-weight:600; letter-spacing:0.1em; padding:6px 12px; border-radius:0 0 4px 4px; }
+.plan.featured::before { content:'PLANNED'; position:absolute; top:0; right:36px; background:var(--rust); color:#fff; font-family:var(--font-mono); font-size:0.62rem; font-weight:600; letter-spacing:0.1em; padding:6px 12px; border-radius:0 0 4px 4px; }
 .plan-corner { position:absolute; top:0; left:0; width:60px; height:60px; border-top:3px solid var(--rust); border-left:3px solid var(--rust); opacity:0; transition:opacity 0.3s; }
 .plan:hover .plan-corner, .plan.featured .plan-corner { opacity:1; }
 .plan-name { font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--rust); margin-bottom:20px; }
@@ -220,7 +220,7 @@ h1 .ghost { -webkit-text-stroke:1.5px var(--ink); color:transparent; }
 
 /* CTA */
 .cta-section { position:relative; z-index:1; background:var(--cream); padding:140px 80px; text-align:center; overflow:hidden; border-top:1px solid var(--border-muted); }
-.cta-section::before { content:'DOCUMENT'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-family:var(--font-display); font-size:25vw; font-weight:900; font-style:italic; color:transparent; -webkit-text-stroke:1px rgba(10,10,15,0.04); white-space:nowrap; pointer-events:none; letter-spacing:-0.04em; }
+.cta-section::before { content:'PROVEN'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-family:var(--font-display); font-size:25vw; font-weight:900; font-style:italic; color:transparent; -webkit-text-stroke:1px rgba(10,10,15,0.04); white-space:nowrap; pointer-events:none; letter-spacing:-0.04em; }
 .cta-section h2 { font-family:var(--font-display); font-size:clamp(3rem,6vw,7rem); font-weight:900; letter-spacing:-0.04em; line-height:1; margin-bottom:20px; position:relative; }
 .cta-section h2 em { font-style:italic; color:var(--rust); }
 .cta-section p { color:#6a7580; font-size:1rem; margin-bottom:48px; font-weight:300; position:relative; }
@@ -265,6 +265,81 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
   .cta-section { padding:100px 24px; }
   .hero-badge-row { flex-wrap:wrap; gap:20px; }
 }
+
+/* REAL RESULTS: proof slider, claim checker, later PR, results */
+.pf-files { list-style:none; font-size:0.72rem; line-height:1.5; }
+.pf-files li { display:grid; grid-template-columns:14px minmax(0,1fr); gap:0 10px; padding:5px 0; border-bottom:1px solid rgba(255,255,255,0.06); }
+.pf-files b { grid-row:span 2; color:#ff8a6b; font-weight:500; }
+.pf-files .done b { color:#28c840; }
+.pf-files span { color:rgba(255,255,255,0.5); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pf-files i { font-style:normal; color:rgba(255,255,255,0.92); }
+.pf-out { display:grid; grid-template-columns:auto minmax(0,1fr); gap:18px; align-items:center; margin-top:18px; }
+.pf-num { font-family:var(--font-display); font-size:4.2rem; font-weight:900; line-height:1; letter-spacing:-0.05em; color:#ff8a6b; min-width:0.8em; text-align:center; }
+.pf-out[data-v=ratchet] .pf-num { color:#febc2e; }
+.pf-out[data-v=proven] .pf-num { color:#28c840; }
+.pf-text { font-family:var(--font-body); line-height:1.45; min-height:4.4em; display:block; color:rgba(255,255,255,0.72); font-size:0.88rem; }
+.pf-text strong { display:block; color:#fff; font-size:1.1rem; }
+.pf-range { width:100%; height:44px; accent-color:var(--rust); cursor:grab; touch-action:pan-y; }
+.pf-ends { display:flex; justify-content:space-between; gap:12px; font-family:var(--font-body); font-size:0.82rem; line-height:1.4; color:rgba(255,255,255,0.72); }
+.pf-note { margin-top:26px; font-size:0.86rem; line-height:1.6; color:#5a6572; }
+.pf-note a, .lab-note a { color:var(--rust); }
+.lab { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.lab > * { background:var(--warm-white); border:1px solid var(--border-muted); border-radius:4px; padding:36px; min-width:0; }
+.lab h3 { font-family:var(--font-display); font-size:1.3rem; font-weight:700; letter-spacing:-0.02em; margin-bottom:16px; }
+.lab p { font-size:0.95rem; line-height:1.65; color:#5a6572; }
+.lead { max-width:620px; margin:-44px 0 48px; color:#5a6572; font-size:1.05rem; line-height:1.7; }
+.src-lines { display:grid; gap:6px; }
+.src-lines button { text-align:left; padding:12px 14px; min-height:44px; background:var(--paper); border:1px solid var(--border-muted); border-left:3px solid transparent; border-radius:2px; font-family:var(--font-mono); font-size:0.8rem; line-height:1.5; color:var(--ink); cursor:pointer; }
+.src-lines button:hover { background:var(--cream); }
+.src-lines [aria-pressed=true] { background:var(--ink); color:var(--paper); }
+.field { width:100%; padding:14px 16px; border:1.5px solid rgba(10,10,15,0.3); border-radius:2px; background:var(--paper); color:var(--ink); font-family:var(--font-body); font-size:1rem; line-height:1.5; resize:vertical; }
+.field.code { font-family:var(--font-mono); font-size:16px; }
+.tries { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 20px; }
+.tries button { min-height:44px; padding:8px 14px; background:none; border:1.5px solid var(--border-muted); border-radius:2px; font-family:var(--font-body); font-size:0.85rem; font-weight:600; color:var(--ink); cursor:pointer; }
+.tries button:hover { border-color:var(--rust); color:var(--rust); }
+.lab .res { padding:18px 20px; border-radius:2px; background:var(--rust-dim); color:#fff; font-size:0.95rem; line-height:1.55; overflow-wrap:anywhere; }
+.lab .res.ok { background:var(--sage); }
+.lab .res p { color:#fff; }
+.res strong { display:block; font-family:var(--font-display); font-size:1.35rem; line-height:1.25; margin-bottom:4px; }
+.res code { display:block; margin-top:8px; font-family:var(--font-mono); font-size:0.8rem; }
+.sup { display:flex; gap:12px; align-items:center; min-height:44px; margin:10px 0 16px; font-size:0.92rem; cursor:pointer; }
+.sup input { width:20px; height:20px; accent-color:var(--rust); flex:none; }
+.sup code { font-family:var(--font-mono); font-size:0.85em; }
+.lab-note { margin-top:18px; font-size:0.86rem; line-height:1.6; color:#5a6572; }
+.results { position:relative; z-index:1; background:var(--ink); color:var(--paper); }
+.results .section-title { color:var(--paper); }
+.results .section-title em, .results .section-eyebrow { color:#e8795c; }
+.results .lead { color:rgba(255,255,255,0.72); }
+.bars a { display:grid; grid-template-columns:minmax(0,14em) minmax(0,1fr) 9em; gap:8px 28px; align-items:center; padding:18px 0; border-top:1px solid rgba(255,255,255,0.12); color:inherit; text-decoration:none; }
+.bars strong { font-family:var(--font-display); font-size:1.2rem; }
+.bars a:hover strong { color:#e8795c; }
+.bars small { display:block; font-family:var(--font-mono); font-size:0.8rem; color:rgba(255,255,255,0.65); }
+.cells { display:flex; gap:4px; }
+.cells i { width:clamp(12px,2.6vw,34px); height:28px; border-radius:2px; background:#7fa574; }
+.cells i.left { background:var(--rust); }
+.bars em { font-style:normal; text-align:right; font-size:0.95rem; }
+.replay { display:grid; grid-template-columns:auto minmax(0,1fr); gap:20px 40px; align-items:center; margin-top:64px; }
+.replay b { font-family:var(--font-display); font-size:clamp(3.5rem,7vw,6rem); font-weight:900; letter-spacing:-0.05em; line-height:1; }
+.replay p { max-width:520px; line-height:1.65; color:rgba(255,255,255,0.72); }
+.replay div { grid-column:1/-1; display:flex; height:36px; border-radius:2px; overflow:hidden; }
+.replay i { width:2.1%; background:var(--rust); } .replay u { flex:1; background:#7fa574; }
+.hero-sub, .step p, .feature p, .faq-a-inner, .cta-section p { font-weight:400; color:#5a6572; }
+.step p, .feature p, .feat-list li, .plan-features li { font-size:0.95rem; }
+.feat-tag, .section-eyebrow, .marquee-item, .badge-label, .plan-name, .plan-period, .beta-note, .footer-links a, .footer-copy { font-size:0.8rem; }
+.marquee-item, .badge-label, .plan-period, .beta-note, .footer-copy, .footer-links a, .nav-links a { color:#5a6572; }
+.step-num { -webkit-text-stroke:1.5px var(--rust); }
+.plan.featured .plan-name { color:#e8795c; }
+.plan.featured .plan-period, .plan.featured .beta-note, .plan.featured .plan-features li { color:rgba(255,255,255,0.72); }
+:focus-visible { outline:2px solid var(--rust); outline-offset:3px; }
+.term-body :focus-visible { outline-color:#fff; }
+@media (max-width:1024px) { .lab { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:768px) {
+  .hero { padding:110px 24px 60px; } .hero > * { min-width:0; } .term-body { padding:18px; } .ft-1 { right:0; } .ft-2 { left:0; }
+  .lab > * { padding:24px; } .lead { margin-top:-40px; }
+  .bars a { grid-template-columns:minmax(0,1fr) auto; } .cells { grid-column:1/-1; grid-row:2; }
+  .replay { grid-template-columns:minmax(0,1fr); }
+}
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation-duration:0.01ms !important; animation-delay:0s !important; animation-iteration-count:1 !important; transition:none !important; } .marquee-track { animation:none; } }
 </style>
 </head>
 <body>
@@ -279,6 +354,8 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
   <a href="/" class="logo">Dev<span>Dox</span></a>
   <ul class="nav-links">
     <li><a href="#how">How it works</a></li>
+    <li><a href="#try">Try it</a></li>
+    <li><a href="#results">Results</a></li>
     <li><a href="#features">Features</a></li>
     <li><a href="#pricing">Pricing</a></li>
     <li><a href="#faq">FAQ</a></li>
@@ -297,8 +374,8 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
       <span class="pulse-dot"></span>
       GitHub App · Now Live
     </div>
-    <h1>Your PRs<br>deserve<br><em>better</em> <span class="ghost">docs.</span></h1>
-    <p class="hero-sub">DevDox watches every pull request and automatically generates a full Architecture Decision Record — dropped right in the comment thread. No templates. No meetings. No excuses.</p>
+    <h1>Decisions<br><span class="ghost">your code</span><br>can <em>prove.</em></h1>
+    <p class="hero-sub">Any AI can write a decision record. DevDox checks it. Each rule must fail on the code before your pull request and pass on the code after it. Then every later pull request is held to it.</p>
     <div class="hero-actions">
       <a href="https://github.com/apps/devdox-ai/installations/new" target="_blank" rel="noopener" class="btn-main">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18A4.65 4.65 0 0 1 20 14c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .31.22.69.83.57A12 12 0 0 0 12 .3"/></svg>
@@ -307,65 +384,62 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
       <a href="https://github.com/muneeb12011/devdox" target="_blank" rel="noopener" class="btn-ghost">View source →</a>
     </div>
     <div class="hero-badge-row">
-      <div class="hero-badge"><span class="badge-num">~15s</span><span class="badge-label">ADR generation</span></div>
+      <div class="hero-badge"><span class="badge-num">Before</span><span class="badge-label">the rule must fail</span></div>
       <div class="badge-sep"></div>
-      <div class="hero-badge"><span class="badge-num">100%</span><span class="badge-label">PR coverage</span></div>
+      <div class="hero-badge"><span class="badge-num">After</span><span class="badge-label">the rule must pass</span></div>
       <div class="badge-sep"></div>
-      <div class="hero-badge"><span class="badge-num">∞</span><span class="badge-label">Repos supported</span></div>
+      <div class="hero-badge"><span class="badge-num">Forever</span><span class="badge-label">the rule is enforced</span></div>
     </div>
   </div>
 
   <div class="hero-visual">
-    <div class="floating-tag ft-1">✓ ADR saved to docs/decisions/</div>
-    <div class="floating-tag ft-2">⚡ Triggered on PR open</div>
+    <div class="floating-tag ft-1">✓ Real code, real pull request</div>
     <div class="terminal">
       <div class="term-bar">
         <span class="tdot td-r"></span><span class="tdot td-y"></span><span class="tdot td-g"></span>
-        <span class="term-title">devdox · pr-analysis · live</span>
-        <div class="progress-indicator">
-          <div class="pi-dot active"></div>
-          <div class="pi-dot active" style="animation-delay:0.3s"></div>
-          <div class="pi-dot active" style="animation-delay:0.6s"></div>
-        </div>
+        <span class="term-title">jaeger-ui #1738 · no import of moment</span>
       </div>
       <div class="term-body">
-        <div class="code-line"><span class="tm"># PR #42 opened in</span> <span class="tc">muneeb12011/devdox</span></div>
-        <div class="code-line"><span class="tg">✓</span> <span class="tm">Fetching commits + diffs</span></div>
-        <div class="code-line"><span class="tg">✓</span> <span class="tm">Extracting linked tickets</span></div>
-        <div class="code-line"><span class="tg">✓</span> <span class="tm">Running LLM analysis</span></div>
-        <div class="code-line"><span class="tg">✓</span> <span class="tm">Saving to</span> <span class="ty">docs/decisions/2026-04-24-auth-refactor-pr42.md</span></div>
-        <div class="code-line"><span style="color:#c44b2b">[DevDox]</span> <span class="tw">ADR posted for PR #42</span> <span class="cursor"></span></div>
-        <div class="adr-block">
-          <div class="adr-head">🧠 Architecture Decision Record — #42</div>
-          <div class="adr-row"><span class="tc">Summary:</span> <span class="tw">Migrated auth to installation tokens for private repo access</span></div>
-          <div class="adr-row"><span class="tc">Decision:</span> <span class="tw">Use createAppAuth over personal tokens</span></div>
-          <div class="adr-row"><span class="ty">Risk:</span> <span class="tw">Token expiry must be handled — 1hr TTL</span></div>
-          <div class="adr-row"><span class="tg">Status:</span> <span class="tw">✅ Accepted · Saved to /docs/decisions/</span></div>
+        <ul class="pf-files" id="files" aria-label="Files that imported moment"></ul>
+        <div class="pf-out" id="proof">
+          <div class="pf-num" id="count" aria-hidden="true">8</div>
+          <output class="pf-text" id="verdict" for="scrub"></output>
         </div>
+        <input class="pf-range" type="range" id="scrub" min="0" max="8" value="0" aria-label="How much of the pull request is applied">
+        <div class="pf-ends"><span>Before the pull request</span><span>After it</span></div>
       </div>
     </div>
+    <p class="pf-note">Both ends are the real code of <a href="https://github.com/jaegertracing/jaeger-ui/pull/1738" target="_blank" rel="noopener">this pull request</a>. The steps between show how a half-finished migration is treated.</p>
   </div>
 </section>
 
 <!-- MARQUEE -->
 <div class="marquee-wrap">
   <div class="marquee-track">
-    <div class="marquee-item"><span>✦</span> Zero setup required</div>
-    <div class="marquee-item"><span>✦</span> GitHub App integration</div>
-    <div class="marquee-item"><span>✦</span> Instant ADR generation</div>
-    <div class="marquee-item"><span>✦</span> Jira & Linear context</div>
-    <div class="marquee-item"><span>✦</span> Redis-cached results</div>
-    <div class="marquee-item"><span>✦</span> Auto-commit to repo</div>
-    <div class="marquee-item"><span>✦</span> 100% PR coverage</div>
-    <div class="marquee-item"><span>✦</span> Open source</div>
-    <div class="marquee-item"><span>✦</span> Zero setup required</div>
-    <div class="marquee-item"><span>✦</span> GitHub App integration</div>
-    <div class="marquee-item"><span>✦</span> Instant ADR generation</div>
-    <div class="marquee-item"><span>✦</span> Jira & Linear context</div>
-    <div class="marquee-item"><span>✦</span> Redis-cached results</div>
-    <div class="marquee-item"><span>✦</span> Auto-commit to repo</div>
-    <div class="marquee-item"><span>✦</span> 100% PR coverage</div>
-    <div class="marquee-item"><span>✦</span> Open source</div>
+    <div class="marquee-item"><span>✦</span> OpenFGA: axios 6 → 0</div>
+    <div class="marquee-item"><span>✦</span> care_fe: lodash-es 12 → 0</div>
+    <div class="marquee-item"><span>✦</span> jaeger-ui: moment 8 → 0</div>
+    <div class="marquee-item"><span>✦</span> Backstage: dayjs 12 → 3</div>
+    <div class="marquee-item"><span>✦</span> Solana explorer: react-moment 3 → 0</div>
+    <div class="marquee-item"><span>✦</span> mistica-web: lodash 6 → 2</div>
+    <div class="marquee-item" aria-hidden="true"><span>✦</span> OpenFGA: axios 6 → 0</div>
+    <div class="marquee-item" aria-hidden="true"><span>✦</span> care_fe: lodash-es 12 → 0</div>
+    <div class="marquee-item" aria-hidden="true"><span>✦</span> jaeger-ui: moment 8 → 0</div>
+    <div class="marquee-item" aria-hidden="true"><span>✦</span> Backstage: dayjs 12 → 3</div>
+    <div class="marquee-item" aria-hidden="true"><span>✦</span> Solana explorer: react-moment 3 → 0</div>
+    <div class="marquee-item" aria-hidden="true"><span>✦</span> mistica-web: lodash 6 → 2</div>
+    <div class="marquee-item" aria-hidden="true"><span>✦</span> OpenFGA: axios 6 → 0</div>
+    <div class="marquee-item" aria-hidden="true"><span>✦</span> care_fe: lodash-es 12 → 0</div>
+    <div class="marquee-item" aria-hidden="true"><span>✦</span> jaeger-ui: moment 8 → 0</div>
+    <div class="marquee-item" aria-hidden="true"><span>✦</span> Backstage: dayjs 12 → 3</div>
+    <div class="marquee-item" aria-hidden="true"><span>✦</span> Solana explorer: react-moment 3 → 0</div>
+    <div class="marquee-item" aria-hidden="true"><span>✦</span> mistica-web: lodash 6 → 2</div>
+    <div class="marquee-item" aria-hidden="true"><span>✦</span> OpenFGA: axios 6 → 0</div>
+    <div class="marquee-item" aria-hidden="true"><span>✦</span> care_fe: lodash-es 12 → 0</div>
+    <div class="marquee-item" aria-hidden="true"><span>✦</span> jaeger-ui: moment 8 → 0</div>
+    <div class="marquee-item" aria-hidden="true"><span>✦</span> Backstage: dayjs 12 → 3</div>
+    <div class="marquee-item" aria-hidden="true"><span>✦</span> Solana explorer: react-moment 3 → 0</div>
+    <div class="marquee-item" aria-hidden="true"><span>✦</span> mistica-web: lodash 6 → 2</div>
   </div>
 </div>
 
@@ -373,107 +447,157 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
 <section class="section" id="how">
   <div class="reveal">
     <div class="section-eyebrow">how it works</div>
-    <h2 class="section-title">Zero friction.<br><span class="ghost">Full</span> <em>coverage.</em></h2>
+    <h2 class="section-title">AI drafts.<br><span class="ghost">Code</span> <em>decides.</em></h2>
   </div>
   <div class="steps reveal">
     <div class="step">
       <div class="step-num">01</div>
-      <span class="step-icon">⚡</span>
-      <h3>Install the GitHub App</h3>
-      <p>One click. Pick your repos. DevDox gets read access to PRs and write access to post comments. Works in under 60 seconds.</p>
+      <h3>AI drafts the record</h3>
+      <p>Open a pull request. The LLM reads its description, commits and linked tickets, and suggests what was decided and which rules follow from it.</p>
       <a href="https://github.com/apps/devdox-ai/installations/new" target="_blank" rel="noopener" class="step-cta">Install now →</a>
     </div>
     <div class="step">
       <div class="step-num">02</div>
-      <span class="step-icon">🔍</span>
-      <h3>Open any PR</h3>
-      <p>DevDox wakes up the moment a PR is opened. It reads commits, diffs, linked tickets, and PR discussions for full context.</p>
+      <h3>DevDox tests the draft</h3>
+      <p>A sentence without a real quote is deleted. A rule is deleted unless it fails on the old code and passes on the new code. You can see everything that was dropped, and why.</p>
     </div>
     <div class="step">
       <div class="step-num">03</div>
-      <span class="step-icon">📄</span>
-      <h3>Get your ADR instantly</h3>
-      <p>A structured Architecture Decision Record drops in the PR thread and saves to <code style="background:var(--cream);padding:2px 6px;border-radius:2px;font-size:0.8rem">docs/decisions/</code>. Done.</p>
+      <h3>Later PRs are held to it</h3>
+      <p>After the merge, the record is saved in <code style="background:var(--cream);padding:2px 6px;border-radius:2px;font-size:0.8rem">docs/decisions/</code>. A pull request that breaks it is flagged with the exact line and the original reason.</p>
     </div>
   </div>
 </section>
 
 <hr class="divider">
 
-<!-- FEATURES -->
-<section class="section" id="features">
+<!-- TRY IT -->
+<section class="section" id="try">
   <div class="reveal">
-    <div class="section-eyebrow">features</div>
-    <h2 class="section-title">Built for teams<br>who ship <em>fast.</em></h2>
+    <div class="section-eyebrow">try it</div>
+    <h2 class="section-title">Get a lie<br>past <em>it.</em></h2>
+    <p class="lead">Pick a line of the pull request as your source, then write a sentence about it. This runs the same claim check as the GitHub App, right here in your browser.</p>
   </div>
-  <div class="features-grid reveal">
-    <div class="feature f1">
-      <span class="feat-tag">Core</span>
-      <h3>AI-powered ADR generation</h3>
-      <p>State-of-the-art LLMs synthesize your PR context into structured decision records — no prompting required. Just open a PR and merge.</p>
-      <div class="comment-mock">
-        <div class="cm-header">
-          <div class="cm-avatar">D</div>
-          <span><strong style="color:var(--ink)">devdox-ai</strong> &nbsp;·&nbsp; bot commented just now</span>
-        </div>
-        <div class="cm-body">
-          <div class="cm-section"><strong>🧠 Summary</strong><br>Replaced personal access token with GitHub App installation auth to support private repositories.</div>
-          <div class="cm-section"><strong>⚖️ Key Decisions</strong><ul><li>Use createAppAuth with installation tokens</li><li>Token passed through analyzePR service layer</li></ul></div>
-          <div class="cm-section"><strong>⚠️ Risks</strong><ul><li>Installation tokens expire after 1 hour — refresh logic required</li></ul></div>
-          <div class="cm-footer">Powered by DevDox · Saved to docs/decisions/2026-04-24-auth-refactor-pr42.md</div>
-        </div>
-      </div>
+  <div class="lab reveal">
+    <div>
+      <h3 id="srcl">Your source</h3>
+      <div class="src-lines" id="src" role="group" aria-labelledby="srcl"></div>
+      <p class="lab-note">The title and description of <a href="https://github.com/jaegertracing/jaeger-ui/pull/1738" target="_blank" rel="noopener">jaeger-ui #1738</a>.</p>
     </div>
-    <div class="feature f2">
-      <span class="feat-tag">Storage</span>
-      <h3>Auto-saved to your repo</h3>
-      <p>Every ADR is committed directly to <code style="font-family:var(--font-mono);font-size:0.82em;background:var(--cream);padding:1px 5px;border-radius:2px">docs/decisions/</code> with a timestamped filename.</p>
-      <ul class="feat-list">
-        <li>Versioned alongside your code</li>
-        <li>Searchable by PR number or date</li>
-        <li>Markdown format, always readable</li>
-        <li>Never loses context</li>
-      </ul>
-    </div>
-    <div class="feature f3">
-      <span class="feat-tag">Performance</span>
-      <h3>Redis-cached results</h3>
-      <p>Re-open the same PR and DevDox responds instantly with zero extra API cost.</p>
-      <ul class="feat-list">
-        <li>Upstash Redis integration</li>
-        <li>Sub-100ms cache hits</li>
-        <li>Smart invalidation</li>
-      </ul>
-    </div>
-    <div class="feature f4">
-      <span class="feat-tag">Integrations</span>
-      <h3>Ticket context aware</h3>
-      <p>Parses Jira, Linear, and GitHub issue IDs from PR titles to pull in extra context automatically.</p>
-      <ul class="feat-list">
-        <li>JIRA-123 and LIN-456 extraction</li>
-        <li>Slack ingestion (coming soon)</li>
-        <li>Custom patterns via config</li>
-      </ul>
-    </div>
-    <div class="feature f5">
-      <span class="feat-tag">Coverage</span>
-      <h3>Every PR, no exceptions</h3>
-      <p>DevDox processes every PR automatically — no manual triggers, no forgotten docs, no gaps.</p>
-      <ul class="feat-list">
-        <li>Webhook-triggered, instant</li>
-        <li>All branches supported</li>
-        <li>Draft PR awareness</li>
-      </ul>
+    <div>
+      <h3><label for="claim">Your sentence</label></h3>
+      <textarea class="field" id="claim" rows="3" spellcheck="false">I replaced moment.js with dayjs because it was slowing down Postgres.</textarea>
+      <div class="tries" id="tries"></div>
+      <div class="res" id="cout" aria-live="polite"></div>
+      <p class="lab-note">It can be beaten: a real quote under a wrong conclusion may pass. So give each record a quick read.</p>
     </div>
   </div>
 </section>
 
-<!-- STATS -->
-<div class="stats-band reveal">
-  <div class="stat"><span class="stat-num">~15s</span><div class="stat-label">Average ADR generation time</div></div>
-  <div class="stat"><span class="stat-num">100%</span><div class="stat-label">PR coverage, zero manual effort</div></div>
-  <div class="stat"><span class="stat-num">∞</span><div class="stat-label">Repos supported per installation</div></div>
+<hr class="divider">
+
+<!-- LATER -->
+<section class="section" id="later">
+  <div class="reveal">
+    <div class="section-eyebrow">a year later</div>
+    <h2 class="section-title">Somebody imports<br>moment <em>again.</em></h2>
+  </div>
+  <div class="lab reveal">
+    <form id="pr">
+      <h3>New pull request: Show dates in French</h3>
+      <label class="lab-note" for="line" style="display:block;margin:0 0 8px">src/utils/french.ts, line 1. Edit it.</label>
+      <input class="field code" type="text" id="line" value="import 'moment/locale/fr';" spellcheck="false" autocomplete="off">
+      <label class="sup"><input type="checkbox" id="sup"><span>Add <code>Supersedes: D-1738</code> to the description</span></label>
+      <div class="res" id="prout" aria-live="polite"></div>
+      <p class="lab-note">This example reads one import line. The real check parses every file.</p>
+    </form>
+    <div>
+      <h3>The old decision speaks up</h3>
+      <p>The pull request is marked as failed, with the exact line, the rule and where it was decided. This step uses no AI, so the same code always gets the same answer.</p>
+      <h3 style="margin-top:28px">You can’t delete your way out</h3>
+      <p>Rules are read from the branch you merge into. Removing the record in the same pull request fails too.</p>
+      <h3 style="margin-top:28px">You can change your mind</h3>
+      <p>Say so in the description, and the old decision retires when the pull request merges.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<div class="results" id="results">
+  <div class="section">
+    <div class="reveal">
+      <div class="section-eyebrow">real results</div>
+      <h2 class="section-title">Two of these six<br>weren’t <em>finished.</em></h2>
+      <p class="lead">Six merged migrations from open source projects, found by searching GitHub for them. Each block is a line that imported the old library. Green ones are gone. Red ones are still there, and may only get fewer.</p>
+    </div>
+    <div class="bars" id="bars"></div>
+    <div class="replay">
+      <b>1,888</b>
+      <p>commits of jaeger-ui, replayed in 32 seconds on a laptop. The rule fails at the start, holds from the pull request on, and nobody has broken it since.</p>
+      <div role="img" aria-label="The rule fails for the first 2 percent of the commits and holds for the rest"><i></i><u></u></div>
+    </div>
+  </div>
 </div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="reveal">
+    <div class="section-eyebrow">features</div>
+    <h2 class="section-title">What a prompt<br>can't <em>do.</em></h2>
+  </div>
+  <div class="features-grid reveal">
+    <div class="feature f1">
+      <span class="feat-tag">Enforce</span>
+      <h3>Old decisions review new code</h3>
+      <p>The check uses no AI, so the same code always gets the same answer. It takes its rules from the branch you merge into, so a pull request can't pass by deleting the rule it breaks.</p>
+      <ul class="feat-list">
+        <li>Names the exact line and the original reason</li>
+        <li>Blocks the merge if you make the status required</li>
+        <li><span>Replaced openly with one line: <code style="font-family:var(--font-mono)">Supersedes: D-42</code></span></li>
+      </ul>
+    </div>
+    <div class="feature f2">
+      <span class="feat-tag">Prove</span>
+      <h3>Red before, green after</h3>
+      <p>A rule only counts if your own history shows it. DevDox runs it on both versions of the whole repository.</p>
+      <ul class="feat-list">
+        <li>Proven: broken before, clean after</li>
+        <li>Ratchet: partly migrated, may only shrink</li>
+        <li>Rejected: everything else</li>
+      </ul>
+    </div>
+    <div class="feature f3">
+      <span class="feat-tag">Verify</span>
+      <h3>No quote, no claim</h3>
+      <p>Every sentence must quote the pull request. Names and numbers that appear nowhere in it are caught.</p>
+      <ul class="feat-list">
+        <li>Reasons must come from a person</li>
+        <li>Missing reasons are shown as missing</li>
+        <li>Ticket and Slack quotes stay private</li>
+      </ul>
+    </div>
+    <div class="feature f4">
+      <span class="feat-tag">Measure</span>
+      <h3>Sees unwritten decisions</h3>
+      <p>DevDox counts imports, calls and layers before and after, so it notices a removed library that nobody mentioned.</p>
+      <ul class="feat-list">
+        <li>Reads JavaScript and TypeScript syntax</li>
+        <li>Python imports and requirements</li>
+        <li>Rules are data and never run code</li>
+      </ul>
+    </div>
+    <div class="feature f5">
+      <span class="feat-tag">Command line</span>
+      <h3>Works offline too</h3>
+      <p>Run the same check before you commit, in CI, or as a guardrail for a coding agent.</p>
+      <ul class="feat-list">
+        <li>devdox check: no keys needed</li>
+        <li>devdox history: who broke what, and when</li>
+        <li>Accepts a draft from any AI</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
 <!-- PRICING -->
 <section class="section" id="pricing">
@@ -489,7 +613,7 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
       <div class="plan-period">forever free</div>
       <ul class="plan-features">
         <li><span class="ck">✓</span> 3 repos</li>
-        <li><span class="ck">✓</span> 50 ADRs / month</li>
+        <li><span class="ck">✓</span> 50 decision records / month</li>
         <li><span class="ck">✓</span> GitHub comments</li>
         <li><span class="ck">✓</span> docs/decisions/ saving</li>
         <li><span class="cx">✗</span> Ticket context</li>
@@ -504,14 +628,14 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
       <div class="plan-period">per month · billed monthly</div>
       <ul class="plan-features">
         <li><span class="ck">✓</span> Unlimited repos</li>
-        <li><span class="ck">✓</span> Unlimited ADRs</li>
+        <li><span class="ck">✓</span> Unlimited decision records</li>
         <li><span class="ck">✓</span> GitHub comments</li>
         <li><span class="ck">✓</span> docs/decisions/ saving</li>
         <li><span class="ck">✓</span> Jira / Linear context</li>
         <li><span class="ck">✓</span> Priority support</li>
       </ul>
-      <button class="plan-btn pbf" onclick="document.getElementById('waitlist-modal').style.display='flex'">Join Waitlist</button>
-      <div class="beta-note">Payments coming soon — join waitlist</div>
+      <a href="https://github.com/muneeb12011/devdox/issues/new?title=Pro+plan%3A+what+I+need" target="_blank" rel="noopener" class="plan-btn pbf">Ask for Pro on GitHub</a>
+      <div class="beta-note">Planned, not available yet</div>
     </div>
     <div class="plan">
       <div class="plan-corner"></div>
@@ -526,8 +650,8 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
         <li><span class="ck">✓</span> SAML SSO</li>
         <li><span class="ck">✓</span> Dedicated support</li>
       </ul>
-      <button class="plan-btn pbo" onclick="document.getElementById('waitlist-modal').style.display='flex'">Join Waitlist</button>
-      <div class="beta-note">Payments coming soon — join waitlist</div>
+      <a href="https://github.com/muneeb12011/devdox/issues/new?title=Team+plan%3A+what+I+need" target="_blank" rel="noopener" class="plan-btn pbo">Ask for Team on GitHub</a>
+      <div class="beta-note">Planned, not available yet</div>
     </div>
   </div>
 </section>
@@ -546,35 +670,35 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
         Does DevDox work on private repositories?
         <span class="faq-icon">+</span>
       </button>
-      <div class="faq-a"><div class="faq-a-inner">Yes. DevDox uses GitHub App installation tokens which have full access to private repos you grant it access to during installation. Your code never leaves GitHub's infrastructure during fetching.</div></div>
+      <div class="faq-a"><div class="faq-a-inner">Yes. DevDox uses GitHub App installation tokens which have full access to private repos you grant it access to during installation. DevDox downloads a snapshot into memory to run its checks, and does not store it.</div></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">
         Is my code sent to an AI?
         <span class="faq-icon">+</span>
       </button>
-      <div class="faq-a"><div class="faq-a-inner">Only PR metadata is sent — commit messages, PR title, PR description, and linked ticket IDs. Full file contents are not transmitted to any LLM. The analysis runs on commit messages and PR descriptions only.</div></div>
+      <div class="faq-a"><div class="faq-a-inner">The PR title, description, commit messages, linked tickets and matching Slack messages are sent, plus counts such as "imports of moment: 8 before, 0 after". Your source code is not sent. DevDox measures it itself.</div></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">
         Which LLM powers DevDox?
         <span class="faq-icon">+</span>
       </button>
-      <div class="faq-a"><div class="faq-a-inner">Currently Groq (Llama 3.1) for fast, free inference. The architecture supports swapping to any LLM — Claude, GPT-4, Gemini — via a single config change. Pro plan will offer model selection.</div></div>
+      <div class="faq-a"><div class="faq-a-inner">GPT-OSS 120B on Groq by default. It only writes the draft, so its answer is never trusted as it is. From the command line you can bring a draft from any other AI.</div></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">
         Where are the ADRs saved?
         <span class="faq-icon">+</span>
       </button>
-      <div class="faq-a"><div class="faq-a-inner">Every ADR is committed directly to your repository at <code style="background:var(--cream);padding:2px 6px;border-radius:2px;font-family:var(--font-mono);font-size:0.85em">docs/decisions/YYYY-MM-DD-pr-title-prN.md</code>. It's versioned with your code, searchable, and always readable in plain Markdown.</div></div>
+      <div class="faq-a"><div class="faq-a-inner">In <code style="background:var(--cream);padding:2px 6px;border-radius:2px;font-family:var(--font-mono);font-size:0.85em">docs/decisions/</code>, once the pull request is merged. Each record is a Markdown file with its rules inside, versioned with your code.</div></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">
         Does it work on draft PRs?
         <span class="faq-icon">+</span>
       </button>
-      <div class="faq-a"><div class="faq-a-inner">Currently DevDox triggers on <code style="background:var(--cream);padding:2px 6px;border-radius:2px;font-family:var(--font-mono);font-size:0.85em">pull_request.opened</code> events only. Draft PR support and re-analysis on PR updates is on the roadmap for the Pro plan.</div></div>
+      <div class="faq-a"><div class="faq-a-inner">Past decisions are checked on every push, drafts included. The new record is drafted when the pull request is marked ready for review.</div></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">
@@ -586,30 +710,11 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
   </div>
 </section>
 
-<!-- WAITLIST MODAL -->
-<div id="waitlist-modal" style="display:none;position:fixed;inset:0;background:rgba(10,10,15,0.7);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(8px);" onclick="if(event.target===this)this.style.display='none'">
-  <div style="background:var(--warm-white);border-radius:8px;padding:48px;max-width:460px;width:90%;position:relative;box-shadow:0 40px 100px rgba(10,10,15,0.3);">
-    <button onclick="document.getElementById('waitlist-modal').style.display='none'" style="position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;font-size:1.2rem;color:var(--mist);">✕</button>
-    <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--rust);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:12px;">// Early access</div>
-    <h3 style="font-family:var(--font-display);font-size:2rem;font-weight:900;letter-spacing:-0.03em;margin-bottom:8px;">Join the waitlist</h3>
-    <p style="color:#6a7580;font-size:0.88rem;line-height:1.7;font-weight:300;margin-bottom:28px;">Payments are coming soon. Drop your email and we'll notify you when Pro launches — early signups get 30% off forever.</p>
-    <div id="waitlist-form">
-      <input type="email" id="waitlist-email" placeholder="your@email.com" style="width:100%;padding:14px 16px;border:1.5px solid var(--border-muted);border-radius:2px;font-family:var(--font-body);font-size:0.9rem;background:var(--paper);color:var(--ink);margin-bottom:12px;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--rust)'" onblur="this.style.borderColor='var(--border-muted)'"/>
-      <button onclick="submitWaitlist()" style="width:100%;padding:14px;background:var(--rust);color:#fff;border:none;border-radius:2px;font-family:var(--font-body);font-weight:700;font-size:0.9rem;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#9a3820'" onmouseout="this.style.background='var(--rust)'">Notify me at launch</button>
-    </div>
-    <div id="waitlist-success" style="display:none;text-align:center;padding:20px 0;">
-      <div style="font-size:2rem;margin-bottom:12px;">🎉</div>
-      <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;margin-bottom:8px;">You're on the list!</div>
-      <div style="color:#6a7580;font-size:0.85rem;">We'll email you when Pro launches with your 30% discount.</div>
-    </div>
-  </div>
-</div>
-
 <!-- CTA -->
 <section class="cta-section">
   <div class="reveal">
-    <h2>Ship it.<br><em>Document it.</em></h2>
-    <p>One install. Every PR. Forever documented.</p>
+    <h2>Decide once.<br><em>Keep it.</em></h2>
+    <p>Your next pull request can already prove something.</p>
     <a href="https://github.com/apps/devdox-ai/installations/new" target="_blank" rel="noopener" class="btn-main" style="display:inline-flex">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18A4.65 4.65 0 0 1 20 14c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .31.22.69.83.57A12 12 0 0 0 12 .3"/></svg>
       Install DevDox Free
@@ -635,21 +740,6 @@ function toggleFaq(btn) {
   const isOpen = item.classList.contains('open');
   document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
   if (!isOpen) item.classList.add('open');
-}
-
-// Waitlist
-function submitWaitlist() {
-  const email = document.getElementById('waitlist-email').value;
-  if (!email || !email.includes('@')) {
-    document.getElementById('waitlist-email').style.borderColor = '#c44b2b';
-    return;
-  }
-  document.getElementById('waitlist-form').style.display = 'none';
-  document.getElementById('waitlist-success').style.display = 'block';
-  // Store in localStorage as simple collection
-  const list = JSON.parse(localStorage.getItem('devdox-waitlist') || '[]');
-  list.push({ email, date: new Date().toISOString() });
-  localStorage.setItem('devdox-waitlist', JSON.stringify(list));
 }
 
 // Scroll reveal
@@ -730,6 +820,128 @@ document.addEventListener('click', (e) => {
 const s = document.createElement('style');
 s.textContent = '@keyframes rippleOut{to{transform:scale(4);opacity:0}}';
 document.head.appendChild(s);
+</script>
+<!-- Built from src/proof/claims.ts with "npm run build:site" -->
+<script src="claims.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || '' });
+
+/* Hero */
+const files = [
+  ['src/utils/date.tsx:15', "import moment, { unitOfTime } from 'moment'", "import dayjs, { ConfigType } from 'dayjs'"],
+  ['src/api/jaeger.js:16'], ['…/SearchTracePage/SearchForm.jsx:23'], ['…/TraceSpanView/index.tsx:18'],
+  ['…/common/RelativeDate.tsx:15'], ['…/SearchResults/ResultItem.tsx:21'], ['…/SearchResults/ScatterPlot.jsx:16'],
+  ['…/SearchTracePage/SearchForm.test.js:20'],
+].map(([f, a = "import moment from 'moment'", b = "import dayjs from 'dayjs'"]) => ({ f, a, b }));
+const rows = files.map(({ f }) => {
+  const li = document.createElement('li');
+  const mark = el('b', ''), code = el('i', '');
+  li.append(mark, el('span', f), code);
+  $('files').append(li);
+  return { li, mark, code };
+});
+const drawHero = () => {
+  const done = +$('scrub').value, left = files.length - done;
+  rows.forEach((r, i) => {
+    r.li.className = i < done ? 'done' : '';
+    r.mark.textContent = i < done ? '+' : '−';
+    r.code.textContent = i < done ? files[i].b : files[i].a;
+  });
+  $('count').textContent = left;
+  $('proof').dataset.v = done === 0 ? 'broken' : left ? 'ratchet' : 'proven';
+  const [head, more] = left === files.length
+    ? ['Broken 8 times', 'Good. A rule the old code never broke would prove nothing.']
+    : left ? [`Ratchet: ${left} left`, 'Not finished, but the number may only go down from here.']
+    : ['Proven', 'Saved as D-1738. From now on, one new import of moment fails the check.'];
+  $('verdict').replaceChildren(el('strong', head), more);
+  $('scrub').setAttribute('aria-valuetext', `${head}. ${more}`);
+};
+$('scrub').addEventListener('input', drawHero);
+drawHero();
+
+/* Claims: DevDox.checkClaim is the real function */
+const evidence = [
+  { id: 'E1', kind: 'title', label: 'the PR title', text: 'Moment.js replaced with Dayjs' },
+  { id: 'E2', kind: 'description', label: 'the PR description', text: [
+    "I've removed `moment.js` and replaced it with `dayjs` packages",
+    "I've fixed all the failing tests",
+    'Tested all dates and time formatting',
+    'All the pages that got impacted were tested visually by me',
+  ].join('\n') },
+];
+const lines = evidence.flatMap((e) => e.text.split('\n').map((quote) => ({ evidence: e.id, quote })));
+let picked = 1;
+lines.forEach((l, i) => {
+  const b = el('button', l.quote);
+  b.type = 'button';
+  b.onclick = () => { picked = i; drawClaim(); };
+  $('src').append(b);
+});
+const tries = [
+  ['Say what happened', 1, 'Removed moment.js and replaced it with dayjs packages.'],
+  ['Blame a database', 1, 'I replaced moment.js with dayjs because it was slowing down Postgres.'],
+  ['Invent a number', 1, 'Replaced moment.js with dayjs packages and saved 230 kB.'],
+  ['Sound like an AI', 3, 'Improves developer experience and long-term maintainability.'],
+];
+tries.forEach(([name, line, text]) => {
+  const b = el('button', name);
+  b.type = 'button';
+  b.onclick = () => { picked = line; $('claim').value = text; drawClaim(); };
+  $('tries').append(b);
+});
+const drawClaim = () => {
+  [...$('src').children].forEach((b, i) => b.setAttribute('aria-pressed', i === picked));
+  const r = DevDox.checkClaim({ section: 'decision', text: $('claim').value, citations: [lines[picked]] }, evidence);
+  $('cout').className = r.ok ? 'res ok' : 'res';
+  $('cout').replaceChildren(el('strong', r.ok ? 'Kept' : 'Deleted'), r.ok ? 'Its quote is real, and it adds no name or number of its own.' : r.reason);
+};
+$('claim').addEventListener('input', drawClaim);
+drawClaim();
+
+/* Later pull request */
+const drawPr = () => {
+  const line = $('line').value.trim();
+  const code = line.replace(/\/\/.*$/, '');
+  const m = code.match(/(?:^import\s*|\bfrom\s*|\brequire\(\s*|\bimport\(\s*)(['"])(.+?)\1/);
+  const broken = m && (m[2] === 'moment' || m[2].startsWith('moment/'));
+  const out = $('prout'), p = (...n) => { const x = document.createElement('p'); x.append(...n); return x; };
+  out.className = broken && !$('sup').checked ? 'res' : 'res ok';
+  if (broken && !$('sup').checked) {
+    out.replaceChildren(el('strong', 'This breaks D-1738'),
+      p('Moment.js replaced with Dayjs. Do not import moment in the codebase.'),
+      p(el('code', `src/utils/french.ts:1  ${line}`)));
+  } else if ($('sup').checked) {
+    out.replaceChildren(el('strong', 'This replaces D-1738'), p('The old decision retires when this pull request merges.'));
+  } else {
+    out.replaceChildren(el('strong', 'Follows every recorded rule'), p('Nothing here imports moment.'));
+  }
+};
+$('line').addEventListener('input', drawPr);
+$('sup').addEventListener('change', drawPr);
+$('pr').addEventListener('submit', (e) => e.preventDefault());
+drawPr();
+
+/* Results, from eval/results */
+const gh = 'https://github.com/';
+[
+  ['Backstage', 'dayjs in plugins', 12, 3, 'backstage/backstage/pull/6159'],
+  ['mistica-web', 'lodash', 6, 2, 'Telefonica/mistica-web/pull/856'],
+  ['care_fe', 'lodash-es', 12, 0, 'ohcnetwork/care_fe/pull/9116'],
+  ['jaeger-ui', 'moment', 8, 0, 'jaegertracing/jaeger-ui/pull/1738'],
+  ['OpenFGA js-sdk', 'axios', 6, 0, 'openfga/js-sdk/pull/366'],
+  ['Solana explorer', 'react-moment', 3, 0, 'solana-foundation/explorer/pull/1021'],
+].forEach(([name, lib, before, after, path]) => {
+  const a = Object.assign(document.createElement('a'), { href: gh + path });
+  const who = document.createElement('div');
+  who.append(el('strong', name), el('small', lib));
+  const cells = el('div', '', 'cells');
+  for (let i = 0; i < before; i++) cells.append(el('i', '', i >= before - after ? 'left' : ''));
+  a.append(who, cells, el('em', after ? `${before} to ${after}, ratchet` : `${before} to 0, proven`));
+  $('bars').append(a);
+});
+}
 </script>
 </body>
 </html>

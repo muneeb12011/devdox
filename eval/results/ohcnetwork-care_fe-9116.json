@@ -1,0 +1,44 @@
+{
+  "url": "https://github.com/ohcnetwork/care_fe/pull/9116",
+  "title": "removed lodash imports and dependencies and wrote js equivalents",
+  "files": 695,
+  "fetchMs": 12592,
+  "analyzeMs": 2922,
+  "claims": [
+    {
+      "ok": true,
+      "section": "decision",
+      "text": "removed lodash imports and dependencies and wrote js equivalents",
+      "reason": "Quote found."
+    },
+    {
+      "ok": true,
+      "section": "problem",
+      "text": "i was unable to check this code on the frontend , coz i am not getting on which route the output displays",
+      "reason": "Quote found."
+    }
+  ],
+  "rules": [
+    {
+      "verdict": "proven",
+      "rule": "no import of `lodash` in `src/**`",
+      "before": 3,
+      "after": 0,
+      "reason": "Broken 3 times before this PR, never after it."
+    },
+    {
+      "verdict": "proven",
+      "rule": "no import of `lodash-es` in `src/**`",
+      "before": 12,
+      "after": 0,
+      "reason": "Broken 12 times before this PR, never after it."
+    },
+    {
+      "verdict": "rejected",
+      "rule": "no dependency on `lodash` in `**/package.json`, `**/requirements*.txt`",
+      "before": 0,
+      "after": 0,
+      "reason": "The code already followed this rule before the PR, so the PR does not demonstrate it."
+    }
+  ]
+}

@@ -25,18 +25,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   // Dynamic import to handle ESM packages in CommonJS context
   const { Webhooks } = await import("@octokit/webhooks");
-  const { handlePROpened } = await import("../../src/bot/handler");
+  const { registerHandlers } = await import("../../src/bot/handler");
   const { handleCommentCreated } = await import("../../src/bot/commands");
 
   const webhooks = new Webhooks({ secret: process.env.WEBHOOK_SECRET! });
 
-  webhooks.on("pull_request.opened", async ({ payload }) => {
-    await handlePROpened({ payload } as any);
-  });
-
-  webhooks.on("issue_comment.created", async ({ payload }) => {
-    await handleCommentCreated({ payload } as any);
-  });
+  registerHandlers(webhooks, handleCommentCreated);
 
   webhooks.onError((error) => {
     console.error("[DevDox] Webhook error:", error.message);

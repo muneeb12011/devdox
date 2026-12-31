@@ -1,0 +1,31 @@
+{
+  "url": "https://github.com/jaegertracing/jaeger-ui/pull/1738",
+  "title": "Moment.js replaced with Dayjs",
+  "files": 786,
+  "fetchMs": 9236,
+  "analyzeMs": 2396,
+  "claims": [
+    {
+      "ok": true,
+      "section": "decision",
+      "text": "The change removes moment.js and replaces it with dayjs packages.",
+      "reason": "Quote found."
+    }
+  ],
+  "rules": [
+    {
+      "verdict": "proven",
+      "rule": "no dependency on `moment` in `**/package.json`, `**/requirements*.txt`",
+      "before": 1,
+      "after": 0,
+      "reason": "Broken once before this PR, never after it."
+    },
+    {
+      "verdict": "proven",
+      "rule": "no import of `moment` in `packages/**`",
+      "before": 8,
+      "after": 0,
+      "reason": "Broken 8 times before this PR, never after it."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "url": "https://github.com/backstage/backstage/pull/6159",
+  "title": "Replaced moment and dayjs with luxon",
+  "files": 4801,
+  "fetchMs": 32616,
+  "analyzeMs": 6113,
+  "claims": [
+    {
+      "ok": true,
+      "section": "decision",
+      "text": "Replaced moment and dayjs date libraries with luxon.",
+      "reason": "Quote found."
+    }
+  ],
+  "rules": [
+    {
+      "verdict": "ratchet",
+      "rule": "no import of `moment` in `plugins/**`",
+      "before": 6,
+      "after": 2,
+      "reason": "Broken 6 times before this PR, 2 times after it. The rest are known and may only shrink."
+    },
+    {
+      "verdict": "ratchet",
+      "rule": "no import of `dayjs` in `plugins/**`",
+      "before": 12,
+      "after": 3,
+      "reason": "Broken 12 times before this PR, 3 times after it. The rest are known and may only shrink."
+    },
+    {
+      "verdict": "ratchet",
+      "rule": "no dependency on `moment` in `**/package.json`, `**/requirements*.txt`",
+      "before": 3,
+      "after": 2,
+      "reason": "Broken 3 times before this PR, 2 times after it. The rest are known and may only shrink."
+    },
+    {
+      "verdict": "ratchet",
+      "rule": "no dependency on `dayjs` in `**/package.json`, `**/requirements*.txt`",
+      "before": 2,
+      "after": 1,
+      "reason": "Broken 2 times before this PR, once after it. The rest are known and may only shrink."
+    },
+    {
+      "verdict": "proven",
+      "rule": "no call to `moment.duration()` in `plugins/**`",
+      "before": 5,
+      "after": 0,
+      "reason": "Broken 5 times before this PR, never after it."
+    }
+  ]
+}

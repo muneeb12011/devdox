@@ -1,0 +1,71 @@
+{
+  "url": "https://github.com/solana-foundation/explorer/pull/1021",
+  "title": "feat: replace outdated `moment` with `date-fns`",
+  "files": 1361,
+  "fetchMs": 5949,
+  "analyzeMs": 4532,
+  "claims": [
+    {
+      "ok": true,
+      "section": "problem",
+      "text": "Removes a long-standing UI jump where the relative-time string visibly contracted at bucket boundaries",
+      "reason": "Quote found."
+    },
+    {
+      "ok": true,
+      "section": "decision",
+      "text": "replace outdated `moment` with `date-fns`",
+      "reason": "Quote found."
+    },
+    {
+      "ok": true,
+      "section": "consequence",
+      "text": "carves out a `1 second ago` bucket below date-fns' default 5-second floor",
+      "reason": "Quote found."
+    }
+  ],
+  "rules": [
+    {
+      "verdict": "proven",
+      "rule": "no dependency on `moment` in `**/package.json`, `**/requirements*.txt`",
+      "before": 1,
+      "after": 0,
+      "reason": "Broken once before this PR, never after it."
+    },
+    {
+      "verdict": "proven",
+      "rule": "no dependency on `react-moment` in `**/package.json`, `**/requirements*.txt`",
+      "before": 1,
+      "after": 0,
+      "reason": "Broken once before this PR, never after it."
+    },
+    {
+      "verdict": "proven",
+      "rule": "no import of `react-moment` in `**`",
+      "before": 3,
+      "after": 0,
+      "reason": "Broken 3 times before this PR, never after it."
+    },
+    {
+      "verdict": "proven",
+      "rule": "no import of `moment` in `**`",
+      "before": 2,
+      "after": 0,
+      "reason": "Broken 2 times before this PR, never after it."
+    },
+    {
+      "verdict": "rejected",
+      "rule": "no import of `moment` in `src/**`",
+      "before": 0,
+      "after": 0,
+      "reason": "The rule matches no file it can read after this PR, so it could never fail."
+    },
+    {
+      "verdict": "rejected",
+      "rule": "no import of `react-moment` in `src/**`",
+      "before": 0,
+      "after": 0,
+      "reason": "The rule matches no file it can read after this PR, so it could never fail."
+    }
+  ]
+}

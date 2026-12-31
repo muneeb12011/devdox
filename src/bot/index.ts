@@ -1,11 +1,9 @@
 import * as dotenv from "dotenv";
 dotenv.config({ override: true });
 
-export { handlePROpened } from "./handler";
-export { handleCommentCreated } from "./commands";
 import express from "express";
 import { Webhooks, createNodeMiddleware } from "@octokit/webhooks";
-import { handlePROpened } from "./handler";
+import { registerHandlers } from "./handler";
 import { handleCommentCreated } from "./commands";
 
 // ── VALIDATE REQUIRED ENV VARS ─────────────────────────────────
@@ -18,13 +16,7 @@ if (missing.length) {
 
 const webhooks = new Webhooks({ secret: process.env.WEBHOOK_SECRET! });
 
-webhooks.on("pull_request.opened", async ({ payload }) => {
-  await handlePROpened({ payload } as any);
-});
-
-webhooks.on("issue_comment.created", async ({ payload }) => {
-  await handleCommentCreated({ payload } as any);
-});
+registerHandlers(webhooks, handleCommentCreated);
 
 webhooks.onError((error) => {
   console.error("[DevDox] Webhook error:", error.message);

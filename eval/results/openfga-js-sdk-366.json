@@ -1,0 +1,43 @@
+{
+  "url": "https://github.com/openfga/js-sdk/pull/366",
+  "title": " feat!: replace axios with native fetch",
+  "files": 101,
+  "fetchMs": 4670,
+  "analyzeMs": 2121,
+  "claims": [
+    {
+      "ok": true,
+      "section": "decision",
+      "text": "replace axios with native fetch",
+      "reason": "Quote found."
+    },
+    {
+      "ok": true,
+      "section": "alternative",
+      "text": "replace axios with native fetch for cross-platform support",
+      "reason": "Quote found."
+    },
+    {
+      "ok": true,
+      "section": "consequence",
+      "text": "BREAKING CHANGE: The `$response` property type changes from `AxiosResponse<T>` to `FgaResponse<T>`",
+      "reason": "Quote found."
+    }
+  ],
+  "rules": [
+    {
+      "verdict": "proven",
+      "rule": "no import of `axios` in `**`",
+      "before": 6,
+      "after": 0,
+      "reason": "Broken 6 times before this PR, never after it."
+    },
+    {
+      "verdict": "rejected",
+      "rule": "no import of `axios` in `src/**`",
+      "before": 0,
+      "after": 0,
+      "reason": "The rule matches no file it can read after this PR, so it could never fail."
+    }
+  ]
+}

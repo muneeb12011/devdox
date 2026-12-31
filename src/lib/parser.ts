@@ -16,12 +16,3 @@ export function extractLinearIds(text: string): string[] {
     return prefix.length >= 2 && prefix.length <= 5;
   });
 }
-
-// Summarize changed files for LLM context
-export function summarizeFiles(
-  files: { filename: string; status: string; changes: number }[]
-): string[] {
-  return files.map(
-    (f) => `${f.status}: ${f.filename} (+${f.changes} changes)`
-  );
-}
