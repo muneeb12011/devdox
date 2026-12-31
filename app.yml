@@ -1,6 +1,6 @@
 # app.yml
 name: DevDox
-description: Auto-generates Architecture Decision Records from your PRs
+description: Architecture decisions, proven against your code and enforced on every PR
 url: https://devdox.dev
 
 default_events:
@@ -8,7 +8,8 @@ default_events:
   - issue_comment
 
 default_permissions:
-  contents: read
+  contents: write
   issues: write
   pull_requests: write
   metadata: read
+  statuses: write

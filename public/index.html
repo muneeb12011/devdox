@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>DevDox — ADRs on Autopilot</title>
-<meta name="description" content="DevDox watches every pull request and automatically generates a full Architecture Decision Record. No templates. No meetings. No excuses."/>
-<meta property="og:title" content="DevDox — ADRs on Autopilot"/>
-<meta property="og:description" content="Auto-generate Architecture Decision Records on every PR. Install in 60 seconds."/>
+<title>DevDox: architecture decisions, proven and enforced</title>
+<meta name="description" content="AI drafts the decision record. DevDox proves it against your code, then holds every later pull request to it."/>
+<meta property="og:title" content="DevDox: architecture decisions, proven and enforced"/>
+<meta property="og:description" content="AI drafts the decision record. DevDox proves it against your code, then holds every later pull request to it."/>
 <meta property="og:url" content="https://devdox-nu.vercel.app"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -93,7 +93,7 @@ h1 .ghost { -webkit-text-stroke:1.5px var(--ink); color:transparent; }
 .hero-visual { position:relative; animation:fadeLeft 0.9s 0.4s cubic-bezier(0.16,1,0.3,1) both; }
 .floating-tag { position:absolute; background:var(--warm-white); border:1px solid var(--border-muted); border-radius:4px; padding:10px 16px; font-family:var(--font-mono); font-size:0.72rem; color:var(--sage); white-space:nowrap; box-shadow:0 4px 20px rgba(0,0,0,0.08); z-index:2; }
 .ft-1 { top:-20px; right:-20px; animation:floatY 4s ease-in-out infinite; }
-.ft-2 { bottom:60px; left:-30px; animation:floatY 5s ease-in-out infinite 1s; color:var(--rust); }
+.ft-2 { bottom:-18px; left:-30px; animation:floatY 5s ease-in-out infinite 1s; color:var(--rust); }
 @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
 .terminal { background:var(--ink); border-radius:8px; overflow:hidden; box-shadow:0 40px 100px rgba(10,10,15,0.25),0 0 0 1px rgba(255,255,255,0.05); }
 .term-bar { padding:14px 18px; display:flex; align-items:center; gap:8px; border-bottom:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.03); }
@@ -297,8 +297,8 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
       <span class="pulse-dot"></span>
       GitHub App · Now Live
     </div>
-    <h1>Your PRs<br>deserve<br><em>better</em> <span class="ghost">docs.</span></h1>
-    <p class="hero-sub">DevDox watches every pull request and automatically generates a full Architecture Decision Record — dropped right in the comment thread. No templates. No meetings. No excuses.</p>
+    <h1>Decisions<br>your code<br>can <em>prove.</em></h1>
+    <p class="hero-sub">Any AI can write a decision record. DevDox checks it. Each rule must fail on the code before your pull request and pass on the code after it. Then every later pull request is held to it.</p>
     <div class="hero-actions">
       <a href="https://github.com/apps/devdox-ai/installations/new" target="_blank" rel="noopener" class="btn-main">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18A4.65 4.65 0 0 1 20 14c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .31.22.69.83.57A12 12 0 0 0 12 .3"/></svg>
@@ -307,21 +307,21 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
       <a href="https://github.com/muneeb12011/devdox" target="_blank" rel="noopener" class="btn-ghost">View source →</a>
     </div>
     <div class="hero-badge-row">
-      <div class="hero-badge"><span class="badge-num">~15s</span><span class="badge-label">ADR generation</span></div>
+      <div class="hero-badge"><span class="badge-num">Before</span><span class="badge-label">the rule must fail</span></div>
       <div class="badge-sep"></div>
-      <div class="hero-badge"><span class="badge-num">100%</span><span class="badge-label">PR coverage</span></div>
+      <div class="hero-badge"><span class="badge-num">After</span><span class="badge-label">the rule must pass</span></div>
       <div class="badge-sep"></div>
-      <div class="hero-badge"><span class="badge-num">∞</span><span class="badge-label">Repos supported</span></div>
+      <div class="hero-badge"><span class="badge-num">Forever</span><span class="badge-label">the rule is enforced</span></div>
     </div>
   </div>
 
   <div class="hero-visual">
-    <div class="floating-tag ft-1">✓ ADR saved to docs/decisions/</div>
-    <div class="floating-tag ft-2">⚡ Triggered on PR open</div>
+    <div class="floating-tag ft-1">✓ Checked by code, not by AI</div>
+    <div class="floating-tag ft-2">✗ Merge flagged, with the reason</div>
     <div class="terminal">
       <div class="term-bar">
         <span class="tdot td-r"></span><span class="tdot td-y"></span><span class="tdot td-g"></span>
-        <span class="term-title">devdox · pr-analysis · live</span>
+        <span class="term-title">devdox · real result · jaeger-ui #1738</span>
         <div class="progress-indicator">
           <div class="pi-dot active"></div>
           <div class="pi-dot active" style="animation-delay:0.3s"></div>
@@ -329,18 +329,17 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
         </div>
       </div>
       <div class="term-body">
-        <div class="code-line"><span class="tm"># PR #42 opened in</span> <span class="tc">muneeb12011/devdox</span></div>
-        <div class="code-line"><span class="tg">✓</span> <span class="tm">Fetching commits + diffs</span></div>
-        <div class="code-line"><span class="tg">✓</span> <span class="tm">Extracting linked tickets</span></div>
-        <div class="code-line"><span class="tg">✓</span> <span class="tm">Running LLM analysis</span></div>
-        <div class="code-line"><span class="tg">✓</span> <span class="tm">Saving to</span> <span class="ty">docs/decisions/2026-04-24-auth-refactor-pr42.md</span></div>
-        <div class="code-line"><span style="color:#c44b2b">[DevDox]</span> <span class="tw">ADR posted for PR #42</span> <span class="cursor"></span></div>
+        <div class="code-line"><span class="tm">$</span> <span class="tw">devdox prove 9b77d1b^ 9b77d1b rule.json</span></div>
+        <div class="code-line"><span class="tg">PROVEN</span> <span class="tm">no import of</span> <span class="ty">moment</span></div>
+        <div class="code-line"><span class="tm">Broken 8 times before this PR,</span></div>
+        <div class="code-line"><span class="tm">never after it.</span></div>
+        <div class="code-line"><span class="tc">src/api/jaeger.js:16</span></div>
+        <div class="code-line"><span class="tw">import moment from 'moment';</span> <span class="cursor"></span></div>
         <div class="adr-block">
-          <div class="adr-head">🧠 Architecture Decision Record — #42</div>
-          <div class="adr-row"><span class="tc">Summary:</span> <span class="tw">Migrated auth to installation tokens for private repo access</span></div>
-          <div class="adr-row"><span class="tc">Decision:</span> <span class="tw">Use createAppAuth over personal tokens</span></div>
-          <div class="adr-row"><span class="ty">Risk:</span> <span class="tw">Token expiry must be handled — 1hr TTL</span></div>
-          <div class="adr-row"><span class="tg">Status:</span> <span class="tw">✅ Accepted · Saved to /docs/decisions/</span></div>
+          <div class="adr-head">What a later PR would see (example)</div>
+          <div class="adr-row"><span style="color:#ff8a6b">✗ This breaks D-1738:</span> <span class="tw">Moment.js replaced with Dayjs</span></div>
+          <div class="adr-row"><span class="tc">src/utils/new.ts:3</span> <span class="tw">import moment from 'moment'</span></div>
+          <div class="adr-row"><span class="tm">Meant to replace it? Add</span> <span class="ty">Supersedes: D-1738</span></div>
         </div>
       </div>
     </div>
@@ -350,21 +349,19 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
 <!-- MARQUEE -->
 <div class="marquee-wrap">
   <div class="marquee-track">
-    <div class="marquee-item"><span>✦</span> Zero setup required</div>
-    <div class="marquee-item"><span>✦</span> GitHub App integration</div>
-    <div class="marquee-item"><span>✦</span> Instant ADR generation</div>
-    <div class="marquee-item"><span>✦</span> Jira & Linear context</div>
-    <div class="marquee-item"><span>✦</span> Redis-cached results</div>
-    <div class="marquee-item"><span>✦</span> Auto-commit to repo</div>
-    <div class="marquee-item"><span>✦</span> 100% PR coverage</div>
+    <div class="marquee-item"><span>✦</span> Rules proven on real code</div>
+    <div class="marquee-item"><span>✦</span> Every claim has a quote</div>
+    <div class="marquee-item"><span>✦</span> Works without AI in CI</div>
+    <div class="marquee-item"><span>✦</span> No source code sent to the LLM</div>
+    <div class="marquee-item"><span>✦</span> Decisions can be replaced openly</div>
+    <div class="marquee-item"><span>✦</span> Jira &amp; Linear context</div>
     <div class="marquee-item"><span>✦</span> Open source</div>
-    <div class="marquee-item"><span>✦</span> Zero setup required</div>
-    <div class="marquee-item"><span>✦</span> GitHub App integration</div>
-    <div class="marquee-item"><span>✦</span> Instant ADR generation</div>
-    <div class="marquee-item"><span>✦</span> Jira & Linear context</div>
-    <div class="marquee-item"><span>✦</span> Redis-cached results</div>
-    <div class="marquee-item"><span>✦</span> Auto-commit to repo</div>
-    <div class="marquee-item"><span>✦</span> 100% PR coverage</div>
+    <div class="marquee-item"><span>✦</span> Rules proven on real code</div>
+    <div class="marquee-item"><span>✦</span> Every claim has a quote</div>
+    <div class="marquee-item"><span>✦</span> Works without AI in CI</div>
+    <div class="marquee-item"><span>✦</span> No source code sent to the LLM</div>
+    <div class="marquee-item"><span>✦</span> Decisions can be replaced openly</div>
+    <div class="marquee-item"><span>✦</span> Jira &amp; Linear context</div>
     <div class="marquee-item"><span>✦</span> Open source</div>
   </div>
 </div>
@@ -373,27 +370,27 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
 <section class="section" id="how">
   <div class="reveal">
     <div class="section-eyebrow">how it works</div>
-    <h2 class="section-title">Zero friction.<br><span class="ghost">Full</span> <em>coverage.</em></h2>
+    <h2 class="section-title">AI drafts.<br><span class="ghost">Code</span> <em>decides.</em></h2>
   </div>
   <div class="steps reveal">
     <div class="step">
       <div class="step-num">01</div>
-      <span class="step-icon">⚡</span>
-      <h3>Install the GitHub App</h3>
-      <p>One click. Pick your repos. DevDox gets read access to PRs and write access to post comments. Works in under 60 seconds.</p>
+      <span class="step-icon">✍️</span>
+      <h3>AI drafts the record</h3>
+      <p>Open a pull request. The LLM reads its description, commits and linked tickets, and suggests what was decided and which rules follow from it.</p>
       <a href="https://github.com/apps/devdox-ai/installations/new" target="_blank" rel="noopener" class="step-cta">Install now →</a>
     </div>
     <div class="step">
       <div class="step-num">02</div>
       <span class="step-icon">🔍</span>
-      <h3>Open any PR</h3>
-      <p>DevDox wakes up the moment a PR is opened. It reads commits, diffs, linked tickets, and PR discussions for full context.</p>
+      <h3>DevDox tests the draft</h3>
+      <p>A sentence without a real quote is deleted. A rule is deleted unless it fails on the old code and passes on the new code. You can see everything that was dropped, and why.</p>
     </div>
     <div class="step">
       <div class="step-num">03</div>
       <span class="step-icon">📄</span>
-      <h3>Get your ADR instantly</h3>
-      <p>A structured Architecture Decision Record drops in the PR thread and saves to <code style="background:var(--cream);padding:2px 6px;border-radius:2px;font-size:0.8rem">docs/decisions/</code>. Done.</p>
+      <h3>Later PRs are held to it</h3>
+      <p>After the merge, the record is saved in <code style="background:var(--cream);padding:2px 6px;border-radius:2px;font-size:0.8rem">docs/decisions/</code>. A pull request that breaks it is flagged with the exact line and the original reason.</p>
     </div>
   </div>
 </section>
@@ -404,76 +401,67 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
 <section class="section" id="features">
   <div class="reveal">
     <div class="section-eyebrow">features</div>
-    <h2 class="section-title">Built for teams<br>who ship <em>fast.</em></h2>
+    <h2 class="section-title">What a prompt<br>can't <em>do.</em></h2>
   </div>
   <div class="features-grid reveal">
     <div class="feature f1">
-      <span class="feat-tag">Core</span>
-      <h3>AI-powered ADR generation</h3>
-      <p>State-of-the-art LLMs synthesize your PR context into structured decision records — no prompting required. Just open a PR and merge.</p>
+      <span class="feat-tag">Enforce</span>
+      <h3>Old decisions review new code</h3>
+      <p>The check uses no AI, so the same code always gets the same answer. It takes its rules from the branch you merge into, so a pull request can't pass by deleting the rule it breaks.</p>
       <div class="comment-mock">
         <div class="cm-header">
           <div class="cm-avatar">D</div>
-          <span><strong style="color:var(--ink)">devdox-ai</strong> &nbsp;·&nbsp; bot commented just now</span>
+          <span><strong style="color:var(--ink)">devdox-ai</strong> &nbsp;·&nbsp; example comment</span>
         </div>
         <div class="cm-body">
-          <div class="cm-section"><strong>🧠 Summary</strong><br>Replaced personal access token with GitHub App installation auth to support private repositories.</div>
-          <div class="cm-section"><strong>⚖️ Key Decisions</strong><ul><li>Use createAppAuth with installation tokens</li><li>Token passed through analyzePR service layer</li></ul></div>
-          <div class="cm-section"><strong>⚠️ Risks</strong><ul><li>Installation tokens expire after 1 hour — refresh logic required</li></ul></div>
-          <div class="cm-footer">Powered by DevDox · Saved to docs/decisions/2026-04-24-auth-refactor-pr42.md</div>
+          <div class="cm-section"><strong>✗ This breaks D-42: Replace moment with dayjs</strong></div>
+          <div class="cm-section">Use dayjs, not moment.<br><code style="font-family:var(--font-mono);font-size:0.9em">src/new.ts:2 &nbsp;import "moment/locale/fr"</code></div>
+          <div class="cm-section">If this change is meant to replace that decision, add <code style="font-family:var(--font-mono);font-size:0.9em">Supersedes: D-42</code></div>
         </div>
       </div>
     </div>
     <div class="feature f2">
-      <span class="feat-tag">Storage</span>
-      <h3>Auto-saved to your repo</h3>
-      <p>Every ADR is committed directly to <code style="font-family:var(--font-mono);font-size:0.82em;background:var(--cream);padding:1px 5px;border-radius:2px">docs/decisions/</code> with a timestamped filename.</p>
+      <span class="feat-tag">Prove</span>
+      <h3>Red before, green after</h3>
+      <p>A rule only counts if your own history shows it. DevDox runs it on both versions of the whole repository.</p>
       <ul class="feat-list">
-        <li>Versioned alongside your code</li>
-        <li>Searchable by PR number or date</li>
-        <li>Markdown format, always readable</li>
-        <li>Never loses context</li>
+        <li>Proven: broken before, clean after</li>
+        <li>Ratchet: partly migrated, may only shrink</li>
+        <li>Rejected: everything else</li>
       </ul>
     </div>
     <div class="feature f3">
-      <span class="feat-tag">Performance</span>
-      <h3>Redis-cached results</h3>
-      <p>Re-open the same PR and DevDox responds instantly with zero extra API cost.</p>
+      <span class="feat-tag">Verify</span>
+      <h3>No quote, no claim</h3>
+      <p>Every sentence must quote the pull request. Names and numbers that appear nowhere in it are caught.</p>
       <ul class="feat-list">
-        <li>Upstash Redis integration</li>
-        <li>Sub-100ms cache hits</li>
-        <li>Smart invalidation</li>
+        <li>Reasons must come from a person</li>
+        <li>Missing reasons are shown as missing</li>
+        <li>Ticket and Slack quotes stay private</li>
       </ul>
     </div>
     <div class="feature f4">
-      <span class="feat-tag">Integrations</span>
-      <h3>Ticket context aware</h3>
-      <p>Parses Jira, Linear, and GitHub issue IDs from PR titles to pull in extra context automatically.</p>
+      <span class="feat-tag">Measure</span>
+      <h3>Sees unwritten decisions</h3>
+      <p>DevDox counts imports, calls and layers before and after, so it notices a removed library that nobody mentioned.</p>
       <ul class="feat-list">
-        <li>JIRA-123 and LIN-456 extraction</li>
-        <li>Slack ingestion (coming soon)</li>
-        <li>Custom patterns via config</li>
+        <li>Reads JavaScript and TypeScript syntax</li>
+        <li>Python imports and requirements</li>
+        <li>Rules are data and never run code</li>
       </ul>
     </div>
     <div class="feature f5">
-      <span class="feat-tag">Coverage</span>
-      <h3>Every PR, no exceptions</h3>
-      <p>DevDox processes every PR automatically — no manual triggers, no forgotten docs, no gaps.</p>
+      <span class="feat-tag">Command line</span>
+      <h3>Works offline too</h3>
+      <p>Run the same check before you commit, in CI, or as a guardrail for a coding agent.</p>
       <ul class="feat-list">
-        <li>Webhook-triggered, instant</li>
-        <li>All branches supported</li>
-        <li>Draft PR awareness</li>
+        <li>devdox check: no keys needed</li>
+        <li>devdox history: who broke what, and when</li>
+        <li>Accepts a draft from any AI</li>
       </ul>
     </div>
   </div>
 </section>
-
-<!-- STATS -->
-<div class="stats-band reveal">
-  <div class="stat"><span class="stat-num">~15s</span><div class="stat-label">Average ADR generation time</div></div>
-  <div class="stat"><span class="stat-num">100%</span><div class="stat-label">PR coverage, zero manual effort</div></div>
-  <div class="stat"><span class="stat-num">∞</span><div class="stat-label">Repos supported per installation</div></div>
-</div>
 
 <!-- PRICING -->
 <section class="section" id="pricing">
@@ -489,7 +477,7 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
       <div class="plan-period">forever free</div>
       <ul class="plan-features">
         <li><span class="ck">✓</span> 3 repos</li>
-        <li><span class="ck">✓</span> 50 ADRs / month</li>
+        <li><span class="ck">✓</span> 50 decision records / month</li>
         <li><span class="ck">✓</span> GitHub comments</li>
         <li><span class="ck">✓</span> docs/decisions/ saving</li>
         <li><span class="cx">✗</span> Ticket context</li>
@@ -504,7 +492,7 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
       <div class="plan-period">per month · billed monthly</div>
       <ul class="plan-features">
         <li><span class="ck">✓</span> Unlimited repos</li>
-        <li><span class="ck">✓</span> Unlimited ADRs</li>
+        <li><span class="ck">✓</span> Unlimited decision records</li>
         <li><span class="ck">✓</span> GitHub comments</li>
         <li><span class="ck">✓</span> docs/decisions/ saving</li>
         <li><span class="ck">✓</span> Jira / Linear context</li>
@@ -546,35 +534,35 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
         Does DevDox work on private repositories?
         <span class="faq-icon">+</span>
       </button>
-      <div class="faq-a"><div class="faq-a-inner">Yes. DevDox uses GitHub App installation tokens which have full access to private repos you grant it access to during installation. Your code never leaves GitHub's infrastructure during fetching.</div></div>
+      <div class="faq-a"><div class="faq-a-inner">Yes. DevDox uses GitHub App installation tokens which have full access to private repos you grant it access to during installation. DevDox downloads a snapshot into memory to run its checks, and does not store it.</div></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">
         Is my code sent to an AI?
         <span class="faq-icon">+</span>
       </button>
-      <div class="faq-a"><div class="faq-a-inner">Only PR metadata is sent — commit messages, PR title, PR description, and linked ticket IDs. Full file contents are not transmitted to any LLM. The analysis runs on commit messages and PR descriptions only.</div></div>
+      <div class="faq-a"><div class="faq-a-inner">The PR title, description, commit messages, linked tickets and matching Slack messages are sent, plus counts such as "imports of moment: 8 before, 0 after". Your source code is not sent. DevDox measures it itself.</div></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">
         Which LLM powers DevDox?
         <span class="faq-icon">+</span>
       </button>
-      <div class="faq-a"><div class="faq-a-inner">Currently Groq (Llama 3.1) for fast, free inference. The architecture supports swapping to any LLM — Claude, GPT-4, Gemini — via a single config change. Pro plan will offer model selection.</div></div>
+      <div class="faq-a"><div class="faq-a-inner">GPT-OSS 120B on Groq by default. It only writes the draft, so its answer is never trusted as it is. From the command line you can bring a draft from any other AI.</div></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">
         Where are the ADRs saved?
         <span class="faq-icon">+</span>
       </button>
-      <div class="faq-a"><div class="faq-a-inner">Every ADR is committed directly to your repository at <code style="background:var(--cream);padding:2px 6px;border-radius:2px;font-family:var(--font-mono);font-size:0.85em">docs/decisions/YYYY-MM-DD-pr-title-prN.md</code>. It's versioned with your code, searchable, and always readable in plain Markdown.</div></div>
+      <div class="faq-a"><div class="faq-a-inner">In <code style="background:var(--cream);padding:2px 6px;border-radius:2px;font-family:var(--font-mono);font-size:0.85em">docs/decisions/</code>, once the pull request is merged. Each record is a Markdown file with its rules inside, versioned with your code.</div></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">
         Does it work on draft PRs?
         <span class="faq-icon">+</span>
       </button>
-      <div class="faq-a"><div class="faq-a-inner">Currently DevDox triggers on <code style="background:var(--cream);padding:2px 6px;border-radius:2px;font-family:var(--font-mono);font-size:0.85em">pull_request.opened</code> events only. Draft PR support and re-analysis on PR updates is on the roadmap for the Pro plan.</div></div>
+      <div class="faq-a"><div class="faq-a-inner">Past decisions are checked on every push, drafts included. The new record is drafted when the pull request is marked ready for review.</div></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">
@@ -608,8 +596,8 @@ footer { position:relative; z-index:1; border-top:1px solid var(--border-muted);
 <!-- CTA -->
 <section class="cta-section">
   <div class="reveal">
-    <h2>Ship it.<br><em>Document it.</em></h2>
-    <p>One install. Every PR. Forever documented.</p>
+    <h2>Decide once.<br><em>Keep it.</em></h2>
+    <p>Your next pull request can already prove something.</p>
     <a href="https://github.com/apps/devdox-ai/installations/new" target="_blank" rel="noopener" class="btn-main" style="display:inline-flex">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18A4.65 4.65 0 0 1 20 14c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .31.22.69.83.57A12 12 0 0 0 12 .3"/></svg>
       Install DevDox Free

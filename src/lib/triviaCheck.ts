@@ -5,13 +5,7 @@
 // (docs-only, config-only, tiny diffs) that generating a "principal engineer"
 // narrative would just invite hallucination.
 //
-// When a PR is classified as trivial, callers should skip analyzeWithLLM
-// entirely and use buildMinimalAnalysis() instead — zero hallucination risk,
-// zero API cost, zero latency.
-//
-// Verified against:
-//   - octokit.pulls.listFiles response shape (filename, status, changes)
-//   - AnalysisSchema (empty arrays allowed for decisions/risks)
+// When a PR is classified as trivial, callers skip the LLM entirely.
 
 interface FileChange {
   filename: string;
@@ -131,45 +125,5 @@ export function checkIfTrivial(input: TrivialCheckInput): TrivialCheckResult {
   return {
     isTrivial: false,
     reason: "Sufficient signal for LLM analysis",
-  };
-}
-
-/**
- * Builds a templated minimal analysis for trivial PRs — matches
- * AnalysisSchema exactly (empty arrays are valid for decisions/risks).
- */
-export function buildMinimalAnalysis(input: {
-  prTitle: string;
-  reason: string;
-}) {
-  return {
-    summary: `Minor change: ${input.prTitle}`,
-    decisions: [] as string[],
-    risks: [] as string[],
-    suggestedADR: [
-      "## Problem",
-      "",
-      "No significant architectural problem identified — this change is minor in scope.",
-      "",
-      "## Context",
-      "",
-      `DevDox classified this PR as low-signal (${input.reason}) and skipped full LLM analysis to avoid speculative content.`,
-      "",
-      "## Decision",
-      "",
-      "No architectural decision was required for this change.",
-      "",
-      "## Alternatives Considered",
-      "",
-      "Not applicable — this change did not involve an architectural choice.",
-      "",
-      "## Consequences",
-      "",
-      "No significant consequences; this is a minor, low-risk change with no expected runtime impact.",
-      "",
-      "## Status",
-      "",
-      "Accepted",
-    ].join("\n"),
   };
 }

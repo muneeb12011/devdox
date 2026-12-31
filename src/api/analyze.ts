@@ -1,29 +1,23 @@
 import { Request, Response } from "express";
+import { createOctokit, fetchPullRequest, parsePullUrl } from "../lib/github";
+import { renderRecord } from "../proof/record";
 import { analyzePR } from "../services/analyzePR";
 
 export default async function handler(req: Request, res: Response) {
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
-  }
+  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
-  const { prUrl, forceRefresh } = req.body;
-
-  if (!prUrl || typeof prUrl !== "string") {
-    return res.status(400).json({ error: "Missing or invalid prUrl" });
-  }
-
-  if (!prUrl.includes("github.com") || !prUrl.includes("/pull/")) {
-    return res.status(400).json({ error: "Invalid GitHub PR URL" });
-  }
-
+  let target: ReturnType<typeof parsePullUrl>;
   try {
-    const result = await analyzePR(prUrl, undefined, forceRefresh === true);
-    return res.status(200).json(result);
+    target = parsePullUrl(String(req.body?.prUrl));
+  } catch (err: any) {
+    return res.status(400).json({ error: err.message });
+  }
+  try {
+    const data = await fetchPullRequest(await createOctokit(), target.owner, target.repo, target.number);
+    const analysis = await analyzePR(data, "fresh");
+    return res.status(200).json({ record: analysis && renderRecord(`D-${target.number}`, analysis) });
   } catch (err: any) {
     console.error("[API] Analysis failed:", err.message);
-    return res.status(500).json({
-      error: "Analysis failed",
-      message: err.message,
-    });
+    return res.status(500).json({ error: "Analysis failed", message: err.message });
   }
 }

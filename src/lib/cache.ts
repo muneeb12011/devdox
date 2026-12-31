@@ -2,6 +2,9 @@ import { Redis } from "@upstash/redis";
 
 let redis: Redis | null = null;
 
+/** Without Redis, DevDox still works. It only drafts more often. */
+const configured = () => Boolean(process.env.REDIS_URL && process.env.REDIS_TOKEN);
+
 function getRedis(): Redis {
   if (!redis) {
     redis = new Redis({
@@ -13,6 +16,7 @@ function getRedis(): Redis {
 }
 
 export async function getCache(key: string): Promise<any> {
+  if (!configured()) return null;
   try {
     return await getRedis().get(key) || null;
   } catch (err: any) {
@@ -22,6 +26,7 @@ export async function getCache(key: string): Promise<any> {
 }
 
 export async function setCache(key: string, value: any, ttlSeconds = 3600): Promise<void> {
+  if (!configured()) return;
   try {
     await getRedis().set(key, value, { ex: ttlSeconds });
   } catch (err: any) {
@@ -30,6 +35,7 @@ export async function setCache(key: string, value: any, ttlSeconds = 3600): Prom
 }
 
 export async function deleteCache(key: string): Promise<void> {
+  if (!configured()) return;
   try {
     await getRedis().del(key);
   } catch (err: any) {

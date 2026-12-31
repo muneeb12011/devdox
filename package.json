@@ -1,13 +1,17 @@
 {
   "name": "devdox",
   "version": "1.0.0",
-  "description": "Automated documentation bot for GitHub",
-  "main": "dist/bot/index.js",
+  "description": "Architecture decisions, proven against your code and enforced on every pull request",
+  "main": "dist/src/bot/index.js",
   "type": "commonjs",
   "scripts": {
     "dev": "tsx --experimental-vm-modules src/bot/index.ts",
-    "start": "node dist/bot/index.js",
-    "build": "tsc"
+    "start": "node dist/src/bot/index.js",
+    "build": "tsc",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "devdox": "tsx src/cli/index.ts",
+    "eval": "tsx eval/run.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.90.0",
@@ -21,15 +25,20 @@
     "express": "^5.2.1",
     "ioredis": "^5.10.1",
     "p-retry": "^4.6.2",
+    "picomatch": "^4.0.7",
     "probot": "^13.4.7",
     "zod": "^4.3.6"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^25.9.5",
+    "@types/picomatch": "^4.0.3",
     "@vercel/node": "^5.8.0",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3"
   },
-  "license": "ISC"
+  "license": "ISC",
+  "bin": {
+    "devdox": "dist/src/cli/index.js"
+  }
 }
